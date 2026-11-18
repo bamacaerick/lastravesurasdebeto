@@ -1,0 +1,39 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/theme.json",
+    "version": 3,
+    "settings": {
+        "appearanceTools": true,
+        "layout": {
+            "contentSize": "48rem",
+            "wideSize": "80rem"
+        },
+        "spacing": {
+            "units": ["px", "em", "rem", "%", "vw"]
+        },
+        "typography": {
+            "fluid": true,
+            "fontFamilies": [
+                {
+                    "fontFamily": "ui-sans-serif, system-ui, sans-serif",
+                    "slug": "sans-serif",
+                    "name": "Sans serif"
+                },
+                {
+                    "fontFamily": "ui-serif, Georgia, serif",
+                    "slug": "serif",
+                    "name": "Serif"
+                }
+            ]
+        }
+    },
+    "styles": {
+        "typography": {
+            "fontFamily": "var(--wp--preset--font-family--sans-serif)",
+            "lineHeight": "1.6"
+        },
+        "color": {
+            "text": "#202020",
+            "background": "#ffffff"
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "aventuras-de-beto/section-heading",
+    "version": "1.0.0",
+    "title": "Encabezado de sección",
+    "category": "design",
+    "icon": "heading",
+    "description": "Título y texto introductorio centrados para una sección.",
+    "textdomain": "aventuras-de-beto",
+    "attributes": {
+        "title": {
+            "type": "string",
+            "default": "Nuestro contenido"
+        },
+        "content": {
+            "type": "string",
+            "default": "Las Travesuras de Beto está pensado para que los niños puedan disfrutarlo, pero también para que padres, iglesias, escuelas y otros puedan participar."
+        },
+        "titleColor": {
+            "type": "string",
+            "default": "#13454D"
+        },
+        "contentColor": {
+            "type": "string",
+            "default": "#13454D"
+        },
+        "buttonText": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonColor": {
+            "type": "string",
+            "default": "#1A626C"
+        }
+    },
+    "supports": {
+        "html": false
+    },
+    "render": "file:./render.php"
+}

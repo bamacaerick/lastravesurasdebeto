@@ -1,0 +1,170 @@
+( function ( wp ) {
+	var el = wp.element.createElement;
+	var Fragment = wp.element.Fragment;
+	var registerBlockType = wp.blocks.registerBlockType;
+	var RichText = wp.blockEditor.RichText;
+	var InspectorControls = wp.blockEditor.InspectorControls;
+	var MediaUpload = wp.blockEditor.MediaUpload;
+	var MediaUploadCheck = wp.blockEditor.MediaUploadCheck;
+	var PanelBody = wp.components.PanelBody;
+	var Button = wp.components.Button;
+	var TextControl = wp.components.TextControl;
+	var ColorPalette = wp.components.ColorPalette;
+	var __ = wp.i18n.__;
+
+	registerBlockType( 'aventuras-de-beto/hero', {
+		edit: function ( props ) {
+			var attributes = props.attributes;
+			var setAttributes = props.setAttributes;
+			var blockProps = wp.blockEditor.useBlockProps( {
+				className: 'beto-hero beto-hero--editor',
+				style: { '--beto-hero-button-color': attributes.buttonColor || '#EF8E30' },
+			} );
+			var cloudNames = [
+				'cloud-primary.png',
+				'cloud-primary-1.png',
+				'cloud-secondary.png',
+				'cloud-secondary-1.png',
+				'cloud-secondary-2.png',
+				'cloud-tertiary.png',
+				'cloud-extra.png',
+			];
+
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: __( 'Imagen de Beto', 'aventuras-de-beto' ), initialOpen: true },
+						el(
+							MediaUploadCheck,
+							null,
+							el( MediaUpload, {
+								allowedTypes: [ 'image' ],
+								value: attributes.puppetId,
+								onSelect: function ( media ) {
+									setAttributes( {
+										puppetId: media.id,
+										puppetUrl: media.url,
+										puppetAlt: media.alt || media.title || 'Beto',
+									} );
+								},
+								render: function ( mediaUpload ) {
+									return el(
+										Button,
+										{ variant: 'secondary', onClick: mediaUpload.open, className: 'beto-hero-editor__media-button' },
+										attributes.puppetId ? __( 'Cambiar imagen de Beto', 'aventuras-de-beto' ) : __( 'Seleccionar imagen de Beto', 'aventuras-de-beto' )
+									);
+								},
+							} )
+						),
+						attributes.puppetId ? el(
+							Button,
+							{
+								variant: 'link',
+								isDestructive: true,
+								onClick: function () {
+									setAttributes( { puppetId: 0, puppetUrl: '', puppetAlt: 'Beto' } );
+								},
+							},
+							__( 'Quitar imagen', 'aventuras-de-beto' )
+						) : null,
+						attributes.puppetId ? el( TextControl, {
+							label: __( 'Texto alternativo', 'aventuras-de-beto' ),
+							value: attributes.puppetAlt,
+							onChange: function ( value ) { setAttributes( { puppetAlt: value } ); },
+						} ) : null
+					),
+					el(
+						PanelBody,
+						{ title: __( 'Botón de WhatsApp', 'aventuras-de-beto' ), initialOpen: false },
+						el( TextControl, {
+							label: __( 'Texto del botón', 'aventuras-de-beto' ),
+							value: attributes.buttonText,
+							onChange: function ( value ) { setAttributes( { buttonText: value } ); },
+						} ),
+						el( TextControl, {
+							label: __( 'Enlace de WhatsApp', 'aventuras-de-beto' ),
+							help: __( 'Usa un enlace como https://wa.me/50212345678.', 'aventuras-de-beto' ),
+							type: 'url',
+							value: attributes.buttonUrl,
+							onChange: function ( value ) { setAttributes( { buttonUrl: value } ); },
+						} ),
+						el( 'p', { className: 'components-base-control__label' }, __( 'Color del botón', 'aventuras-de-beto' ) ),
+						el( ColorPalette, {
+							value: attributes.buttonColor,
+							clearable: false,
+							disableCustomColors: false,
+							colors: [
+								{ name: __( 'Naranja Beto', 'aventuras-de-beto' ), color: '#EF8E30' },
+								{ name: __( 'Verde azulado', 'aventuras-de-beto' ), color: '#13454D' },
+								{ name: __( 'Amarillo', 'aventuras-de-beto' ), color: '#FFE900' },
+							],
+							onChange: function ( value ) { if ( value ) { setAttributes( { buttonColor: value } ); } },
+						} )
+					)
+				),
+				el(
+					'section',
+					blockProps,
+					el( 'span', { className: 'beto-hero__sun', 'aria-hidden': true } ),
+					el(
+						'div',
+						{ className: 'beto-hero__clouds', 'aria-hidden': true },
+						cloudNames.map( function ( cloud, index ) {
+							return el( 'span', { key: cloud, className: 'beto-hero__cloud beto-hero__cloud--' + [ 'one', 'two', 'three', 'four', 'five', 'six', 'seven' ][ index ] },
+								el( 'img', { src: window.BetoHeroBlock.cloudBase + cloud, alt: '', width: 300, height: 160 } )
+							);
+						} )
+					),
+					el(
+						'div',
+						{ className: 'beto-hero__inner' },
+						el(
+							'div',
+							{ className: 'beto-hero__copy' },
+							el( RichText, {
+								tagName: 'h1',
+								className: 'beto-hero__title',
+								value: attributes.title,
+								allowedFormats: [ 'core/bold', 'core/italic' ],
+								placeholder: __( 'Escribe el título…', 'aventuras-de-beto' ),
+								onChange: function ( value ) { setAttributes( { title: value } ); },
+							} ),
+							el( RichText, {
+								tagName: 'div',
+								className: 'beto-hero__content',
+								value: attributes.content,
+								allowedFormats: [ 'core/bold', 'core/italic', 'core/link' ],
+								placeholder: __( 'Escribe el contenido…', 'aventuras-de-beto' ),
+								onChange: function ( value ) { setAttributes( { content: value } ); },
+							} ),
+							el(
+								'a',
+								{ className: 'beto-hero__button', href: attributes.buttonUrl || '#', style: { '--beto-hero-button-color': attributes.buttonColor || '#EF8E30' }, onClick: function ( event ) { event.preventDefault(); } },
+								el( 'span', null, attributes.buttonText ),
+								el(
+									'svg',
+									{ className: 'beto-hero__button-icon', viewBox: '0 0 24 24', 'aria-hidden': true, focusable: false },
+									el( 'path', { d: 'M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-3.9Z', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } ),
+									el( 'path', { d: 'M8.3 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.8-2 .8s-2-.4-3.4-1.2c-1.7-1-3.1-2.7-3.5-3.2-.4-.6-1.1-1.6-1.1-2.7s.5-1.7.8-2.1Z', fill: 'currentColor' } )
+								)
+							)
+						),
+						el(
+							'div',
+							{ className: 'beto-hero__visual' },
+							attributes.puppetUrl ? el( 'img', { className: 'beto-hero__puppet', src: attributes.puppetUrl, alt: attributes.puppetAlt || 'Beto' } ) : el( 'div', { className: 'beto-hero__image-placeholder' }, __( 'Selecciona aquí la imagen de Beto', 'aventuras-de-beto' ) )
+						)
+					)
+				)
+			);
+		},
+		save: function () {
+			return null;
+		},
+	} );
+} )( window.wp );

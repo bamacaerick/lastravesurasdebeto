@@ -1,0 +1,74 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "aventuras-de-beto/conscious-section",
+    "version": "1.0.0",
+    "title": "¿Qué están viendo nuestros niños?",
+    "category": "design",
+    "icon": "format-image",
+    "description": "Sección ilustrada con Beto, texto y un botón de video.",
+    "textdomain": "aventuras-de-beto",
+    "attributes": {
+        "title": {
+            "type": "string",
+            "default": "¿Qué están viendo nuestros niños?"
+        },
+        "content": {
+            "type": "string",
+            "default": "<p>Hoy nuestros hijos tienen acceso a miles de videos, pero <strong>no todo lo que entretiene también edifica.</strong></p><p>Queremos que aprendan, conozcan la Biblia y, sobre todo, <strong>conozcan a Cristo desde pequeños.</strong></p><p>Por eso nació <strong>Las Travesuras de Beto:</strong> para enseñar, divertir y sembrar la Palabra de Dios en sus corazones.</p>"
+        },
+        "mediaSide": {
+            "type": "string",
+            "default": "left"
+        },
+        "backgroundColor": {
+            "type": "string",
+            "default": "#F7BF8D"
+        },
+        "textColor": {
+            "type": "string",
+            "default": "#B51610"
+        },
+        "backgroundImageId": {
+            "type": "number",
+            "default": 0
+        },
+        "backgroundImageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "backgroundImageOpacity": {
+            "type": "number",
+            "default": 35
+        },
+        "imageId": {
+            "type": "number",
+            "default": 0
+        },
+        "imageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAlt": {
+            "type": "string",
+            "default": "Beto"
+        },
+        "buttonText": {
+            "type": "string",
+            "default": "Conoce a Beto"
+        },
+        "videoUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "showPattern": {
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "supports": {
+        "align": ["full"],
+        "html": false
+    },
+    "render": "file:./render.php"
+}

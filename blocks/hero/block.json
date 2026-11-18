@@ -1,0 +1,50 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "aventuras-de-beto/hero",
+    "version": "1.0.0",
+    "title": "Hero de Beto",
+    "category": "design",
+    "icon": "cover-image",
+    "description": "Portada con texto, botón de WhatsApp, imagen de Beto y nubes animadas.",
+    "textdomain": "aventuras-de-beto",
+    "attributes": {
+        "title": {
+            "type": "string",
+            "default": "Presentando a Cristo a la próxima generación"
+        },
+        "content": {
+            "type": "string",
+            "default": "Historias, aventuras y travesuras que ayudan a los niños a descubrir las verdades de la Biblia."
+        },
+        "buttonText": {
+            "type": "string",
+            "default": "Más información"
+        },
+        "buttonUrl": {
+            "type": "string",
+            "default": "https://wa.me/"
+        },
+        "buttonColor": {
+            "type": "string",
+            "default": "#EF8E30"
+        },
+        "puppetId": {
+            "type": "number",
+            "default": 0
+        },
+        "puppetUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "puppetAlt": {
+            "type": "string",
+            "default": "Beto"
+        }
+    },
+    "supports": {
+        "align": ["full"],
+        "html": false
+    },
+    "render": "file:./render.php"
+}

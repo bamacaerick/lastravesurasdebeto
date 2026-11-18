@@ -1,0 +1,18 @@
+@theme {
+	--font-sans: ui-sans-serif, system-ui, sans-serif;
+	--font-serif: ui-serif, Georgia, serif;
+	--container-content: 48rem;
+	--container-wide: 80rem;
+}
+
+@layer base {
+	body {
+		min-width: 320px;
+		font-family: var(--font-sans);
+		line-height: 1.6;
+	}
+
+	a {
+		color: inherit;
+	}
+}

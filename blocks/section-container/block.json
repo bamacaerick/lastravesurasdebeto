@@ -1,0 +1,34 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "aventuras-de-beto/section-container",
+    "version": "1.0.0",
+    "title": "Sección con fondo",
+    "category": "design",
+    "icon": "align-wide",
+    "description": "Contenedor de fondo para anidar encabezados, tarjetas y otros bloques.",
+    "textdomain": "aventuras-de-beto",
+    "attributes": {
+        "backgroundColor": {
+            "type": "string",
+            "default": "#FFFEEC"
+        },
+        "backgroundImageId": {
+            "type": "number",
+            "default": 0
+        },
+        "backgroundImageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "backgroundImageOpacity": {
+            "type": "number",
+            "default": 20
+        }
+    },
+    "supports": {
+        "align": ["full"],
+        "html": false
+    },
+    "render": "file:./render.php"
+}

@@ -1,0 +1,53 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "aventuras-de-beto/audience-cards",
+    "version": "1.0.0",
+    "title": "Tarjetas para cada público",
+    "category": "design",
+    "icon": "grid-view",
+    "description": "Tres tarjetas de contenido con listas y botones.",
+    "textdomain": "aventuras-de-beto",
+    "attributes": {
+        "cards": {
+            "type": "array",
+            "default": [
+                {
+                    "title": "¿QUÉ PUEDEN APRENDER LOS NIÑOS?",
+                    "items": "Amar a Dios.\nAmar y ayudar a los demás.\nAprender a obedecer.\nDecir la verdad.\nPedir perdón y perdonar.\nConfiar en Dios.\nSer agradecidos.\nCompartir.\nSer responsables.\nTener fe.",
+                    "buttonText": "Conoce a Beto",
+                    "buttonUrl": "",
+                    "buttonIcon": "",
+                    "buttonIconId": 0,
+                    "buttonIconUrl": "",
+                    "backgroundColor": "#9DDEE5"
+                },
+                {
+                    "title": "PARA PADRES QUE QUIEREN MÁS QUE ENTRETENIMIENTO",
+                    "items": "Cristiano\nBíblico\nDivertido\nFamiliar\nApropiado para niños\nCon valores y enseñanzas",
+                    "buttonText": "Más información",
+                    "buttonUrl": "",
+                    "buttonIcon": "",
+                    "buttonIconId": 0,
+                    "buttonIconUrl": "",
+                    "backgroundColor": "#FFE900"
+                },
+                {
+                    "title": "¿ERES IGLESIA, ESCUELA O MINISTERIO INFANTIL?",
+                    "items": "Podemos llevar las aventuras de Beto a Iglesias\nPresentaciones infantiles con títeres y enseñanzas bíblicas a Escuelas\nProgramas y actividades educativas utilizando títeres y personajes\nActividades ministeriales",
+                    "buttonText": "Más información",
+                    "buttonUrl": "",
+                    "buttonIcon": "",
+                    "buttonIconId": 0,
+                    "buttonIconUrl": "",
+                    "backgroundColor": "#F28E2B"
+                }
+            ]
+        }
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "html": false
+    },
+    "render": "file:./render.php"
+}

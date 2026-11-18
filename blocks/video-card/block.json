@@ -1,0 +1,54 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "aventuras-de-beto/video-card",
+    "version": "1.0.0",
+    "title": "Video destacado",
+    "category": "design",
+    "icon": "format-video",
+    "description": "Tarjeta destacada con texto y video de YouTube en una ventana modal.",
+    "textdomain": "aventuras-de-beto",
+    "attributes": {
+        "title": {
+            "type": "string",
+            "default": "Contenido cristiano infantil para que los niños aprendan, se diviertan y crezcan en su fe."
+        },
+        "content": {
+            "type": "string",
+            "default": "Beto tiene 7 años, es curioso, divertido y... ¡un poquito travieso!"
+        },
+        "mediaSide": {
+            "type": "string",
+            "default": "right"
+        },
+        "backgroundColor": {
+            "type": "string",
+            "default": "#FFE900"
+        },
+        "imageId": {
+            "type": "number",
+            "default": 0
+        },
+        "imageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAlt": {
+            "type": "string",
+            "default": ""
+        },
+        "videoUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "overlap": {
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "html": false
+    },
+    "render": "file:./render.php"
+}
