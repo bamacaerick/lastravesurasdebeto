@@ -1,7 +1,7 @@
 {
   "$schema": "https://getcomposer.org/schema.json",
-  "name": "aventuras-de-beto/theme",
-  "description": "Tema de WordPress para Las aventuras de Beto",
+  "name": "travesuras-de-beto/theme",
+  "description": "Tema de WordPress para Las travesuras de Beto",
   "type": "project",
   "license": "MIT",
   "authors": [

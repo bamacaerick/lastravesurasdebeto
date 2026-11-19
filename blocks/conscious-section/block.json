@@ -1,13 +1,13 @@
 {
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
-    "name": "aventuras-de-beto/conscious-section",
+    "name": "travesuras-de-beto/conscious-section",
     "version": "1.0.0",
     "title": "¿Qué están viendo nuestros niños?",
     "category": "design",
     "icon": "format-image",
     "description": "Sección ilustrada con Beto, texto y un botón de video.",
-    "textdomain": "aventuras-de-beto",
+    "textdomain": "travesuras-de-beto",
     "attributes": {
         "title": {
             "type": "string",

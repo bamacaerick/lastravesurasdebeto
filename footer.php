@@ -2,13 +2,13 @@
 /**
  * Theme footer.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  */
 
 defined( 'ABSPATH' ) || exit;
 $footer_background_id  = absint( get_theme_mod( 'beto_footer_background', 0 ) );
 $footer_background_url = $footer_background_id ? wp_get_attachment_image_url( $footer_background_id, 'full' ) : false;
-$footer_copyright      = get_theme_mod( 'beto_footer_copyright', __( 'Todos los derechos reservados', 'aventuras-de-beto' ) );
+$footer_copyright      = get_theme_mod( 'beto_footer_copyright', __( 'Todos los derechos reservados', 'travesuras-de-beto' ) );
 $footer_style           = $footer_background_url ? 'background-image: url("' . esc_url( $footer_background_url ) . '");' : '';
 ?>
 	<footer id="colophon" class="site-footer" style="<?php echo esc_attr( $footer_style ); ?>">

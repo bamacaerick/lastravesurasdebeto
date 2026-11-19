@@ -1,13 +1,13 @@
 {
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
-    "name": "aventuras-de-beto/hero",
+    "name": "travesuras-de-beto/hero",
     "version": "1.0.0",
     "title": "Hero de Beto",
     "category": "design",
     "icon": "cover-image",
     "description": "Portada con texto, botón de WhatsApp, imagen de Beto y nubes animadas.",
-    "textdomain": "aventuras-de-beto",
+    "textdomain": "travesuras-de-beto",
     "attributes": {
         "title": {
             "type": "string",
@@ -15,7 +15,7 @@
         },
         "content": {
             "type": "string",
-            "default": "Historias, aventuras y travesuras que ayudan a los niños a descubrir las verdades de la Biblia."
+            "default": "Historias y travesuras que ayudan a los niños a descubrir las verdades de la Biblia."
         },
         "buttonText": {
             "type": "string",

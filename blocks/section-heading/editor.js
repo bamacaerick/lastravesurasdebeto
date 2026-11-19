@@ -10,18 +10,18 @@
 	var TextControl = wp.components.TextControl;
 	var __ = wp.i18n.__;
 
-	registerBlockType( 'aventuras-de-beto/section-heading', {
+	registerBlockType( 'travesuras-de-beto/section-heading', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
 			var blockProps = wp.blockEditor.useBlockProps( { className: 'beto-section-heading' } );
 			var childBlocks = [ 'core/paragraph', 'core/list', 'core/heading' ];
 			var colors = [
-				{ name: __( 'Verde azulado', 'aventuras-de-beto' ), color: '#13454D' },
-				{ name: __( 'Turquesa oscuro', 'aventuras-de-beto' ), color: '#1A626C' },
-				{ name: __( 'Naranja', 'aventuras-de-beto' ), color: '#EF8E30' },
-				{ name: __( 'Rojo Beto', 'aventuras-de-beto' ), color: '#B51610' },
-				{ name: __( 'Blanco', 'aventuras-de-beto' ), color: '#FFFFFF' },
+				{ name: __( 'Verde azulado', 'travesuras-de-beto' ), color: '#13454D' },
+				{ name: __( 'Turquesa oscuro', 'travesuras-de-beto' ), color: '#1A626C' },
+				{ name: __( 'Naranja', 'travesuras-de-beto' ), color: '#EF8E30' },
+				{ name: __( 'Rojo Beto', 'travesuras-de-beto' ), color: '#B51610' },
+				{ name: __( 'Blanco', 'travesuras-de-beto' ), color: '#FFFFFF' },
 			];
 
 			return el(
@@ -32,8 +32,8 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Colores del encabezado', 'aventuras-de-beto' ), initialOpen: true },
-						el( 'p', { className: 'components-base-control__label' }, __( 'Color del título', 'aventuras-de-beto' ) ),
+						{ title: __( 'Colores del encabezado', 'travesuras-de-beto' ), initialOpen: true },
+						el( 'p', { className: 'components-base-control__label' }, __( 'Color del título', 'travesuras-de-beto' ) ),
 						el( ColorPalette, {
 							value: attributes.titleColor,
 							clearable: false,
@@ -41,7 +41,7 @@
 							colors: colors,
 							onChange: function ( value ) { if ( value ) { setAttributes( { titleColor: value } ); } },
 						} ),
-						el( 'p', { className: 'components-base-control__label' }, __( 'Color del contenido', 'aventuras-de-beto' ) ),
+						el( 'p', { className: 'components-base-control__label' }, __( 'Color del contenido', 'travesuras-de-beto' ) ),
 						el( ColorPalette, {
 							value: attributes.contentColor,
 							clearable: false,
@@ -52,21 +52,21 @@
 					),
 					el(
 						PanelBody,
-						{ title: __( 'Botón opcional', 'aventuras-de-beto' ), initialOpen: false },
+						{ title: __( 'Botón opcional', 'travesuras-de-beto' ), initialOpen: false },
 						el( TextControl, {
-							label: __( 'Texto del botón', 'aventuras-de-beto' ),
-							help: __( 'Déjalo vacío para ocultar el botón.', 'aventuras-de-beto' ),
+							label: __( 'Texto del botón', 'travesuras-de-beto' ),
+							help: __( 'Déjalo vacío para ocultar el botón.', 'travesuras-de-beto' ),
 							value: attributes.buttonText,
 							onChange: function ( value ) { setAttributes( { buttonText: value } ); },
 						} ),
 						el( TextControl, {
-							label: __( 'Enlace del botón', 'aventuras-de-beto' ),
-							help: __( 'Opcional. Sin enlace, se mostrará como botón sin destino.', 'aventuras-de-beto' ),
+							label: __( 'Enlace del botón', 'travesuras-de-beto' ),
+							help: __( 'Opcional. Sin enlace, se mostrará como botón sin destino.', 'travesuras-de-beto' ),
 							type: 'url',
 							value: attributes.buttonUrl,
 							onChange: function ( value ) { setAttributes( { buttonUrl: value } ); },
 						} ),
-						el( 'p', { className: 'components-base-control__label' }, __( 'Color del botón', 'aventuras-de-beto' ) ),
+						el( 'p', { className: 'components-base-control__label' }, __( 'Color del botón', 'travesuras-de-beto' ) ),
 						el( ColorPalette, {
 							value: attributes.buttonColor,
 							clearable: false,
@@ -85,7 +85,7 @@
 						value: attributes.title,
 						style: { color: attributes.titleColor || '#13454D' },
 						allowedFormats: [ 'core/bold', 'core/italic' ],
-						placeholder: __( 'Escribe el título de la sección…', 'aventuras-de-beto' ),
+						placeholder: __( 'Escribe el título de la sección…', 'travesuras-de-beto' ),
 						onChange: function ( value ) { setAttributes( { title: value } ); },
 					} ),
 					el( RichText, {
@@ -94,7 +94,7 @@
 						value: attributes.content,
 						style: { color: attributes.contentColor || '#13454D' },
 						allowedFormats: [ 'core/bold', 'core/italic', 'core/link' ],
-						placeholder: __( 'Escribe el texto de introducción…', 'aventuras-de-beto' ),
+						placeholder: __( 'Escribe el texto de introducción…', 'travesuras-de-beto' ),
 						onChange: function ( value ) { setAttributes( { content: value } ); },
 					} ),
 					el(

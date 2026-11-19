@@ -2,7 +2,7 @@
 /**
  * Main fallback template.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -19,7 +19,7 @@ get_header();
 		<?php endwhile; ?>
 		<?php the_posts_pagination(); ?>
 	<?php else : ?>
-		<p><?php esc_html_e( 'Todavía no hay contenido.', 'aventuras-de-beto' ); ?></p>
+		<p><?php esc_html_e( 'Todavía no hay contenido.', 'travesuras-de-beto' ); ?></p>
 	<?php endif; ?>
 </main>
 <?php

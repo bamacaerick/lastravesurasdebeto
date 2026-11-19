@@ -15,7 +15,7 @@
 	var ColorPalette = wp.components.ColorPalette;
 	var __ = wp.i18n.__;
 
-	registerBlockType( 'aventuras-de-beto/conscious-section', {
+	registerBlockType( 'travesuras-de-beto/conscious-section', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
@@ -36,42 +36,42 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Diseño de la sección', 'aventuras-de-beto' ), initialOpen: true },
+						{ title: __( 'Diseño de la sección', 'travesuras-de-beto' ), initialOpen: true },
 						el( RadioControl, {
-							label: __( 'Ubicación de la imagen', 'aventuras-de-beto' ),
+							label: __( 'Ubicación de la imagen', 'travesuras-de-beto' ),
 							selected: attributes.mediaSide,
 							options: [
-								{ label: __( 'Imagen a la izquierda', 'aventuras-de-beto' ), value: 'left' },
-								{ label: __( 'Imagen a la derecha', 'aventuras-de-beto' ), value: 'right' },
+								{ label: __( 'Imagen a la izquierda', 'travesuras-de-beto' ), value: 'left' },
+								{ label: __( 'Imagen a la derecha', 'travesuras-de-beto' ), value: 'right' },
 							],
 							onChange: function ( value ) { setAttributes( { mediaSide: value } ); },
 						} ),
 						el( ToggleControl, {
-							label: __( 'Patrón de televisores', 'aventuras-de-beto' ),
+							label: __( 'Patrón de televisores', 'travesuras-de-beto' ),
 							checked: attributes.showPattern,
 							onChange: function ( value ) { setAttributes( { showPattern: value } ); },
 						} ),
-						el( 'p', { className: 'components-base-control__label' }, __( 'Color de fondo', 'aventuras-de-beto' ) ),
+						el( 'p', { className: 'components-base-control__label' }, __( 'Color de fondo', 'travesuras-de-beto' ) ),
 						el( ColorPalette, {
 							value: attributes.backgroundColor,
 							clearable: false,
 							disableCustomColors: false,
 							colors: [
-								{ name: __( 'Durazno Beto', 'aventuras-de-beto' ), color: '#F7BF8D' },
-								{ name: __( 'Celeste', 'aventuras-de-beto' ), color: '#A3D9E9' },
-								{ name: __( 'Amarillo', 'aventuras-de-beto' ), color: '#FFE900' },
-								{ name: __( 'Crema', 'aventuras-de-beto' ), color: '#FFFEEC' },
+								{ name: __( 'Durazno Beto', 'travesuras-de-beto' ), color: '#F7BF8D' },
+								{ name: __( 'Celeste', 'travesuras-de-beto' ), color: '#A3D9E9' },
+								{ name: __( 'Amarillo', 'travesuras-de-beto' ), color: '#FFE900' },
+								{ name: __( 'Crema', 'travesuras-de-beto' ), color: '#FFFEEC' },
 							],
 							onChange: function ( value ) { if ( value ) { setAttributes( { backgroundColor: value } ); } },
 						} ),
-						el( 'p', { className: 'components-base-control__label' }, __( 'Color de texto', 'aventuras-de-beto' ) ),
+						el( 'p', { className: 'components-base-control__label' }, __( 'Color de texto', 'travesuras-de-beto' ) ),
 						el( ColorPalette, {
 							value: attributes.textColor,
 							clearable: false,
 							disableCustomColors: false,
 							colors: [
-								{ name: __( 'Rojo Beto', 'aventuras-de-beto' ), color: '#B51610' },
-								{ name: __( 'Verde azulado', 'aventuras-de-beto' ), color: '#13454D' },
+								{ name: __( 'Rojo Beto', 'travesuras-de-beto' ), color: '#B51610' },
+								{ name: __( 'Verde azulado', 'travesuras-de-beto' ), color: '#13454D' },
 							],
 							onChange: function ( value ) { if ( value ) { setAttributes( { textColor: value } ); } },
 						} ),
@@ -88,7 +88,7 @@
 									return el(
 										Button,
 										{ variant: 'secondary', onClick: mediaUpload.open },
-										attributes.backgroundImageId ? __( 'Cambiar imagen de fondo', 'aventuras-de-beto' ) : __( 'Seleccionar imagen de fondo', 'aventuras-de-beto' )
+										attributes.backgroundImageId ? __( 'Cambiar imagen de fondo', 'travesuras-de-beto' ) : __( 'Seleccionar imagen de fondo', 'travesuras-de-beto' )
 									);
 								},
 							} )
@@ -97,9 +97,9 @@
 							variant: 'link',
 							isDestructive: true,
 							onClick: function () { setAttributes( { backgroundImageId: 0, backgroundImageUrl: '' } ); },
-						}, __( 'Quitar imagen de fondo', 'aventuras-de-beto' ) ) : null,
+						}, __( 'Quitar imagen de fondo', 'travesuras-de-beto' ) ) : null,
 						attributes.backgroundImageId ? el( RangeControl, {
-							label: __( 'Intensidad de la imagen de fondo', 'aventuras-de-beto' ),
+							label: __( 'Intensidad de la imagen de fondo', 'travesuras-de-beto' ),
 							value: attributes.backgroundImageOpacity,
 							min: 0,
 							max: 100,
@@ -108,7 +108,7 @@
 					),
 					el(
 						PanelBody,
-						{ title: __( 'Imagen de Beto y video', 'aventuras-de-beto' ), initialOpen: true },
+						{ title: __( 'Imagen de Beto y video', 'travesuras-de-beto' ), initialOpen: true },
 						el(
 							MediaUploadCheck,
 							null,
@@ -122,7 +122,7 @@
 									return el(
 										Button,
 										{ variant: 'secondary', onClick: mediaUpload.open },
-										attributes.imageId ? __( 'Cambiar imagen de Beto', 'aventuras-de-beto' ) : __( 'Seleccionar imagen de Beto', 'aventuras-de-beto' )
+										attributes.imageId ? __( 'Cambiar imagen de Beto', 'travesuras-de-beto' ) : __( 'Seleccionar imagen de Beto', 'travesuras-de-beto' )
 									);
 								},
 							} )
@@ -131,20 +131,20 @@
 							variant: 'link',
 							isDestructive: true,
 							onClick: function () { setAttributes( { imageId: 0, imageUrl: '', imageAlt: '' } ); },
-						}, __( 'Quitar imagen', 'aventuras-de-beto' ) ) : null,
+						}, __( 'Quitar imagen', 'travesuras-de-beto' ) ) : null,
 						attributes.imageId ? el( TextControl, {
-							label: __( 'Texto alternativo', 'aventuras-de-beto' ),
+							label: __( 'Texto alternativo', 'travesuras-de-beto' ),
 							value: attributes.imageAlt,
 							onChange: function ( value ) { setAttributes( { imageAlt: value } ); },
 						} ) : null,
 						el( TextControl, {
-							label: __( 'Texto del botón', 'aventuras-de-beto' ),
+							label: __( 'Texto del botón', 'travesuras-de-beto' ),
 							value: attributes.buttonText,
 							onChange: function ( value ) { setAttributes( { buttonText: value } ); },
 						} ),
 						el( TextControl, {
-							label: __( 'Enlace del video de YouTube', 'aventuras-de-beto' ),
-							help: __( 'Pega el enlace normal, corto o de inserción de YouTube.', 'aventuras-de-beto' ),
+							label: __( 'Enlace del video de YouTube', 'travesuras-de-beto' ),
+							help: __( 'Pega el enlace normal, corto o de inserción de YouTube.', 'travesuras-de-beto' ),
 							type: 'url',
 							value: attributes.videoUrl,
 							onChange: function ( value ) { setAttributes( { videoUrl: value } ); },
@@ -169,7 +169,7 @@
 						el(
 							'div',
 							{ className: 'beto-conscious-section__visual' },
-							attributes.imageUrl ? el( 'img', { className: 'beto-conscious-section__image', src: attributes.imageUrl, alt: attributes.imageAlt || 'Beto' } ) : el( 'div', { className: 'beto-conscious-section__image-placeholder' }, __( 'Selecciona aquí la imagen de Beto', 'aventuras-de-beto' ) )
+							attributes.imageUrl ? el( 'img', { className: 'beto-conscious-section__image', src: attributes.imageUrl, alt: attributes.imageAlt || 'Beto' } ) : el( 'div', { className: 'beto-conscious-section__image-placeholder' }, __( 'Selecciona aquí la imagen de Beto', 'travesuras-de-beto' ) )
 						),
 						el(
 							'div',
@@ -179,7 +179,7 @@
 								className: 'beto-conscious-section__title',
 								value: attributes.title,
 								allowedFormats: [ 'core/bold', 'core/italic' ],
-								placeholder: __( 'Escribe el título…', 'aventuras-de-beto' ),
+								placeholder: __( 'Escribe el título…', 'travesuras-de-beto' ),
 								onChange: function ( value ) { setAttributes( { title: value } ); },
 							} ),
 							el( RichText, {
@@ -187,7 +187,7 @@
 								className: 'beto-conscious-section__content',
 								value: attributes.content,
 								allowedFormats: [ 'core/bold', 'core/italic', 'core/link' ],
-								placeholder: __( 'Escribe el contenido…', 'aventuras-de-beto' ),
+								placeholder: __( 'Escribe el contenido…', 'travesuras-de-beto' ),
 								onChange: function ( value ) { setAttributes( { content: value } ); },
 							} ),
 							el(

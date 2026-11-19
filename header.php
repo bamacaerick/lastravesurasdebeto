@@ -2,7 +2,7 @@
 /**
  * Theme header.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  */
 
 defined( 'ABSPATH' ) || exit;

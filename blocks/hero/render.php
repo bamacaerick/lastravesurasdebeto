@@ -2,7 +2,7 @@
 /**
  * Render the Hero de Beto block.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  *
  * @var array $attributes Block attributes.
  */
@@ -27,7 +27,7 @@ $wrapper      = get_block_wrapper_attributes( [
 ] );
 $section_label = '' !== trim( $title )
 	? 'aria-labelledby="' . esc_attr( $title_id ) . '"'
-	: 'aria-label="' . esc_attr__( 'Portada de Las aventuras de Beto', 'aventuras-de-beto' ) . '"';
+	: 'aria-label="' . esc_attr__( 'Portada de Las travesuras de Beto', 'travesuras-de-beto' ) . '"';
 
 $clouds = [
 	[ 'cloud-primary.png', 'beto-hero__cloud--one' ],
