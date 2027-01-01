@@ -89,7 +89,7 @@
 						} ),
 						el( TextControl, {
 							label: __( 'Enlace de WhatsApp', 'travesuras-de-beto' ),
-							help: __( 'Usa un enlace como https://wa.me/50212345678.', 'travesuras-de-beto' ),
+							help: __( 'Usa un enlace como https://wa.me/50212345678. Sin enlace, el botón no se muestra en el sitio.', 'travesuras-de-beto' ),
 							type: 'url',
 							value: attributes.buttonUrl,
 							onChange: function ( value ) { setAttributes( { buttonUrl: value } ); },
@@ -153,7 +153,8 @@
 									el( 'path', { d: 'M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-3.9Z', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } ),
 									el( 'path', { d: 'M8.3 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.8-2 .8s-2-.4-3.4-1.2c-1.7-1-3.1-2.7-3.5-3.2-.4-.6-1.1-1.6-1.1-2.7s.5-1.7.8-2.1Z', fill: 'currentColor' } )
 								)
-							)
+							),
+							attributes.buttonText && ! attributes.buttonUrl ? el( 'p', { className: 'beto-editor-hint' }, __( 'Sin enlace, este botón no se muestra en el sitio.', 'travesuras-de-beto' ) ) : null
 						),
 						el(
 							'div',

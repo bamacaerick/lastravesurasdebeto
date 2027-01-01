@@ -469,6 +469,18 @@
 		overflow: hidden;
 	}
 
+	.beto-video-card__play .beto-video-card__thumbnail-placeholder {
+		border: 0;
+		border-radius: 0;
+	}
+
+	.beto-editor-hint {
+		margin: 0.5rem 0 0;
+		color: #12444c;
+		font-size: 0.8125rem;
+		font-style: italic;
+	}
+
 	.beto-video-card__play:focus-visible {
 		outline: 3px solid #12444c;
 		outline-offset: 4px;

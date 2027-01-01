@@ -61,7 +61,7 @@
 						} ),
 						el( TextControl, {
 							label: __( 'Enlace del botón', 'travesuras-de-beto' ),
-							help: __( 'Opcional. Sin enlace, se mostrará como botón sin destino.', 'travesuras-de-beto' ),
+							help: __( 'Sin enlace, este botón no se muestra en el sitio.', 'travesuras-de-beto' ),
 							type: 'url',
 							value: attributes.buttonUrl,
 							onChange: function ( value ) { setAttributes( { buttonUrl: value } ); },
@@ -115,7 +115,8 @@
 							onClick: attributes.buttonUrl ? function ( event ) { event.preventDefault(); } : undefined,
 						},
 						attributes.buttonText
-					) : null
+					) : null,
+					attributes.buttonText && ! attributes.buttonUrl ? el( 'p', { className: 'beto-editor-hint' }, __( 'Sin enlace, este botón no se muestra en el sitio.', 'travesuras-de-beto' ) ) : null
 				)
 			);
 		},
