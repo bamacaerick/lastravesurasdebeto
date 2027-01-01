@@ -4,7 +4,8 @@
   "description": "Tema de WordPress para Las travesuras de Beto",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "build:watch": "vite build --watch"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

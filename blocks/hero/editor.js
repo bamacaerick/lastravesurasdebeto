@@ -21,13 +21,14 @@
 				style: { '--beto-hero-button-color': attributes.buttonColor || '#EF8E30' },
 			} );
 			var cloudNames = [
-				'cloud-primary.png',
-				'cloud-primary-1.png',
-				'cloud-secondary.png',
-				'cloud-secondary-1.png',
-				'cloud-secondary-2.png',
-				'cloud-tertiary.png',
-				'cloud-extra.png',
+				'cloud-one.svg',
+				'cloud-two.svg',
+				'cloud-three.svg',
+				'cloud-four.svg',
+				'cloud-five.svg',
+				'cloud-six.svg',
+				'cloud-seven.svg',
+				'cloud-eight.svg',
 			];
 
 			return el(
@@ -115,7 +116,7 @@
 						'div',
 						{ className: 'beto-hero__clouds', 'aria-hidden': true },
 						cloudNames.map( function ( cloud, index ) {
-							return el( 'span', { key: cloud, className: 'beto-hero__cloud beto-hero__cloud--' + [ 'one', 'two', 'three', 'four', 'five', 'six', 'seven' ][ index ] },
+							return el( 'span', { key: cloud, className: 'beto-hero__cloud beto-hero__cloud--' + [ 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' ][ index ] },
 								el( 'img', { src: window.BetoHeroBlock.cloudBase + cloud, alt: '', width: 300, height: 160 } )
 							);
 						} )
