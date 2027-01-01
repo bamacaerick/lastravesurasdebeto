@@ -26,34 +26,84 @@ function beto_allowed_svg_tags() {
 	];
 }
 
-add_filter( 'upload_mimes', function ( $mimes ) {
-	$mimes['svg'] = 'image/svg+xml';
-	return $mimes;
+/**
+ * Limpia el contenido de un SVG con la lista de etiquetas permitidas.
+ *
+ * @param mixed $contents Contenido original del archivo.
+ * @return string|false SVG limpio, o false si no queda un SVG válido.
+ */
+function beto_sanitize_svg( $contents ) {
+	if ( ! is_string( $contents ) || ! preg_match( '/<svg(?:\s|>)/i', $contents ) ) {
+		return false;
+	}
+
+	$sanitized = wp_kses( $contents, beto_allowed_svg_tags() );
+
+	return preg_match( '/<svg(?:\s|>)/i', $sanitized ) ? $sanitized : false;
+}
+
+/**
+ * Limpia un SVG antes de que WordPress mueva el archivo a la biblioteca.
+ *
+ * @param array $file Datos del archivo subido.
+ * @return array
+ */
+function beto_sanitize_svg_file( $file ) {
+	if ( ! isset( $file['name'] ) || ! preg_match( '/\.svg$/i', $file['name'] ) ) {
+		return $file;
+	}
+
+	$contents  = isset( $file['tmp_name'] ) && is_readable( $file['tmp_name'] ) ? file_get_contents( $file['tmp_name'] ) : false;
+	$sanitized = beto_sanitize_svg( $contents );
+
+	if ( false === $sanitized || false === file_put_contents( $file['tmp_name'], $sanitized ) ) {
+		$file['error'] = __( 'No se pudo limpiar el SVG para subirlo de forma segura.', 'travesuras-de-beto' );
+	}
+
+	return $file;
+}
+
+// Subidas desde el formulario y subidas "sideload" (API REST, importaciones).
+add_filter( 'wp_handle_upload_prefilter', 'beto_sanitize_svg_file' );
+add_filter( 'wp_handle_sideload_prefilter', 'beto_sanitize_svg_file' );
+
+// Subidas que escriben el contenido directamente (XML-RPC).
+add_filter( 'wp_upload_bits', function ( $upload ) {
+	if ( ! is_array( $upload ) || ! isset( $upload['name'] ) || ! preg_match( '/\.svg$/i', $upload['name'] ) ) {
+		return $upload;
+	}
+
+	$sanitized = beto_sanitize_svg( $upload['bits'] ?? false );
+	if ( false === $sanitized ) {
+		return __( 'No se pudo limpiar el SVG para subirlo de forma segura.', 'travesuras-de-beto' );
+	}
+
+	$upload['bits'] = $sanitized;
+	return $upload;
 } );
 
+// Solo quienes administran el sitio pueden subir SVG.
+add_filter( 'upload_mimes', function ( $mimes, $user = null ) {
+	$allowed = $user ? user_can( $user, 'manage_options' ) : current_user_can( 'manage_options' );
+
+	if ( $allowed ) {
+		$mimes['svg'] = 'image/svg+xml';
+	} else {
+		unset( $mimes['svg'] );
+	}
+
+	return $mimes;
+}, 10, 2 );
+
 add_filter( 'wp_check_filetype_and_ext', function ( $data, $file, $filename ) {
-	if ( preg_match( '/\.svg$/i', $filename ) ) {
+	if ( current_user_can( 'manage_options' ) && preg_match( '/\.svg$/i', $filename ) ) {
 		$data['ext']  = 'svg';
 		$data['type'] = 'image/svg+xml';
 	}
 	return $data;
 }, 10, 3 );
 
-add_filter( 'wp_handle_upload_prefilter', function ( $file ) {
-	if ( ! isset( $file['name'] ) || ! preg_match( '/\.svg$/i', $file['name'] ) ) {
-		return $file;
-	}
-
-	$contents = isset( $file['tmp_name'] ) && is_readable( $file['tmp_name'] ) ? file_get_contents( $file['tmp_name'] ) : false;
-	if ( ! is_string( $contents ) || ! preg_match( '/<svg(?:\s|>)/i', $contents ) ) {
-		$file['error'] = __( 'El archivo no contiene un SVG válido.', 'travesuras-de-beto' );
-		return $file;
-	}
-
-	$sanitized = wp_kses( $contents, beto_allowed_svg_tags() );
-	if ( ! preg_match( '/<svg(?:\s|>)/i', $sanitized ) || false === file_put_contents( $file['tmp_name'], $sanitized ) ) {
-		$file['error'] = __( 'No se pudo limpiar el SVG para subirlo de forma segura.', 'travesuras-de-beto' );
-	}
-
-	return $file;
+// El plugin Safe SVG tiene su propio permiso y por defecto admite a quien pueda subir archivos.
+add_filter( 'safe_svg_current_user_can_upload', function ( $can_upload ) {
+	return $can_upload && current_user_can( 'manage_options' );
 } );
