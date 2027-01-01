@@ -24,7 +24,7 @@
 				className: 'beto-conscious-section beto-conscious-section--image-' + ( imageOnRight ? 'right' : 'left' ) + ( attributes.showPattern ? ' beto-conscious-section--pattern' : '' ),
 				style: {
 					'--beto-conscious-bg': attributes.backgroundColor || '#F7BF8D',
-					'--beto-conscious-text': attributes.textColor || '#B51610',
+					'--beto-conscious-text': attributes.textColor || '#9E120D',
 				},
 			} );
 
@@ -70,7 +70,7 @@
 							clearable: false,
 							disableCustomColors: false,
 							colors: [
-								{ name: __( 'Rojo Beto', 'travesuras-de-beto' ), color: '#B51610' },
+								{ name: __( 'Rojo Beto', 'travesuras-de-beto' ), color: '#9E120D' },
 								{ name: __( 'Verde azulado', 'travesuras-de-beto' ), color: '#13454D' },
 							],
 							onChange: function ( value ) { if ( value ) { setAttributes( { textColor: value } ); } },
@@ -192,7 +192,7 @@
 							} ),
 							el(
 								'button',
-								{ className: 'beto-conscious-section__button', type: 'button', style: { '--beto-conscious-text': attributes.textColor || '#B51610' }, onClick: function ( event ) { event.preventDefault(); } },
+								{ className: 'beto-conscious-section__button', type: 'button', style: { '--beto-conscious-text': attributes.textColor || '#9E120D' }, onClick: function ( event ) { event.preventDefault(); } },
 								el( 'span', null, attributes.buttonText ),
 								el( 'svg', { viewBox: '0 0 24 18', 'aria-hidden': true, focusable: false }, el( 'path', { d: 'M23.5 2.8a3 3 0 0 0-2.1-2.1C19.5.2 12 .2 12 .2s-7.5 0-9.4.5A3 3 0 0 0 .5 2.8C0 4.7 0 9 0 9s0 4.3.5 6.2a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 13.3 24 9 24 9s0-4.3-.5-6.2ZM9.6 12.8V5.2L16 9l-6.4 3.8Z', fill: 'currentColor' } ) )
 							)

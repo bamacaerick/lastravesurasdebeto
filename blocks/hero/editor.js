@@ -12,13 +12,29 @@
 	var ColorPalette = wp.components.ColorPalette;
 	var __ = wp.i18n.__;
 
+	// Texto negro o blanco, según cuál contraste más con el color del botón (igual que render.php).
+	function buttonTextColor( color ) {
+		var hex = color.replace( '#', '' );
+		if ( hex.length === 3 ) {
+			hex = hex.replace( /./g, '$&$&' );
+		}
+		var luminance = [ 0.2126, 0.7152, 0.0722 ].reduce( function ( total, weight, index ) {
+			var channel = parseInt( hex.substr( index * 2, 2 ), 16 ) / 255;
+			return total + weight * ( channel <= 0.04045 ? channel / 12.92 : Math.pow( ( channel + 0.055 ) / 1.055, 2.4 ) );
+		}, 0 );
+		return luminance > 0.179 ? '#000000' : '#FFFFFF';
+	}
+
 	registerBlockType( 'travesuras-de-beto/hero', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
 			var blockProps = wp.blockEditor.useBlockProps( {
 				className: 'beto-hero beto-hero--editor',
-				style: { '--beto-hero-button-color': attributes.buttonColor || '#EF8E30' },
+				style: {
+					'--beto-hero-button-color': attributes.buttonColor || '#EF8E30',
+					'--beto-hero-button-text': buttonTextColor( attributes.buttonColor || '#EF8E30' ),
+				},
 			} );
 			var cloudNames = [
 				'cloud-one.svg',

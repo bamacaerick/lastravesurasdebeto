@@ -19,7 +19,7 @@ $background_color = $background_color ?: '#F7BF8D';
 $text_color = isset( $attributes['textColor'] ) && is_string( $attributes['textColor'] )
 	? sanitize_hex_color( $attributes['textColor'] )
 	: false;
-$text_color = $text_color ?: '#B51610';
+$text_color = $text_color ?: '#9E120D';
 $background_image_id = isset( $attributes['backgroundImageId'] ) ? absint( $attributes['backgroundImageId'] ) : 0;
 $background_image_url = isset( $attributes['backgroundImageUrl'] ) && is_string( $attributes['backgroundImageUrl'] ) ? $attributes['backgroundImageUrl'] : '';
 $background_image_url = $background_image_id ? wp_get_attachment_image_url( $background_image_id, 'full' ) : $background_image_url;
