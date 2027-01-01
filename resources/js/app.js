@@ -22,17 +22,26 @@ document.addEventListener( 'click', function ( event ) {
 	}
 } );
 
-document.querySelectorAll( '.beto-video-card__dialog' ).forEach( function ( dialog ) {
-	dialog.addEventListener( 'click', function ( event ) {
-		if ( event.target === dialog ) {
-			dialog.close();
-		}
-	} );
+function setupVideoDialogs() {
+	document.querySelectorAll( '.beto-video-card__dialog' ).forEach( function ( dialog ) {
+		dialog.addEventListener( 'click', function ( event ) {
+			if ( event.target === dialog ) {
+				dialog.close();
+			}
+		} );
 
-	dialog.addEventListener( 'close', function () {
-		var frame = dialog.querySelector( '[data-video-frame]' );
-		if ( frame ) {
-			frame.src = 'about:blank';
-		}
+		dialog.addEventListener( 'close', function () {
+			var frame = dialog.querySelector( '[data-video-frame]' );
+			if ( frame ) {
+				frame.src = 'about:blank';
+			}
+		} );
 	} );
-} );
+}
+
+// En desarrollo el script se carga en el <head>, antes de que existan los diálogos.
+if ( document.readyState === 'loading' ) {
+	document.addEventListener( 'DOMContentLoaded', setupVideoDialogs );
+} else {
+	setupVideoDialogs();
+}
