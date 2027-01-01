@@ -62,6 +62,7 @@
 							el( TextControl, {
 								label: __( 'Enlace del botón', 'travesuras-de-beto' ),
 								type: 'url',
+								help: __( 'Sin enlace, este botón no se muestra en el sitio.', 'travesuras-de-beto' ),
 								value: card.buttonUrl || '',
 								onChange: function ( value ) { updateCard( index, 'buttonUrl', value ); },
 							} ),
@@ -122,7 +123,8 @@
 								el( 'span', { className: 'beto-audience-cards__button' },
 									el( 'span', null, card.buttonText || __( 'Botón', 'travesuras-de-beto' ) ),
 									card.buttonIconUrl ? el( 'img', { src: card.buttonIconUrl, alt: '', 'aria-hidden': true } ) : el( 'span', { 'aria-hidden': true }, '→' )
-								)
+								),
+								card.buttonText && ! card.buttonUrl ? el( 'p', { className: 'beto-editor-hint' }, __( 'Sin enlace, este botón no se muestra en el sitio.', 'travesuras-de-beto' ) ) : null
 							);
 						} )
 					)

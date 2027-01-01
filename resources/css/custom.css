@@ -166,9 +166,13 @@
 		bottom: 1.5rem;
 		left: 0;
 		margin: 0;
-		color: #fff;
+		color: #13454d;
 		font-size: 0.95rem;
 		font-weight: 600;
+	}
+
+	.site-footer--has-image .site-footer__copyright {
+		color: #fff;
 		text-shadow: 0 1px 3px rgb(0 0 0 / 45%);
 	}
 
@@ -345,7 +349,7 @@
 		padding: 0.8rem 1.5rem;
 		border-radius: 0.8rem;
 		background-color: var(--beto-hero-button-color, #ef8e30);
-		color: #fff;
+		color: var(--beto-hero-button-text, #000);
 		font-size: 1.05rem;
 		font-weight: 700;
 		line-height: 1.2;
@@ -469,6 +473,18 @@
 		overflow: hidden;
 	}
 
+	.beto-video-card__play .beto-video-card__thumbnail-placeholder {
+		border: 0;
+		border-radius: 0;
+	}
+
+	.beto-editor-hint {
+		margin: 0.5rem 0 0;
+		color: #12444c;
+		font-size: 0.8125rem;
+		font-style: italic;
+	}
+
 	.beto-video-card__play:focus-visible {
 		outline: 3px solid #12444c;
 		outline-offset: 4px;
@@ -572,12 +588,17 @@
 		isolation: isolate;
 		background-color: var(--beto-conscious-bg, #f7bf8d);
 		min-height: 45rem;
-		color: var(--beto-conscious-text, #b51610);
+		color: var(--beto-conscious-text, #9e120d);
 		z-index: 0;
-		padding: 14rem 1.5rem 10rem;
+		padding: 10rem 1.5rem;
 		position: relative;
-		margin-top: -194px;
 		overflow: hidden;
+	}
+
+	/* Solo se superpone cuando le precede una tarjeta de video superpuesta. */
+	.beto-video-card--overlap + .beto-conscious-section {
+		margin-top: -194px;
+		padding-top: 14rem;
 	}
 
 	.beto-conscious-section::after {
@@ -676,7 +697,7 @@
 
 	.beto-conscious-section__title {
 		margin: 0 0 1rem;
-		color: var(--beto-conscious-text, #b51610);
+		color: var(--beto-conscious-text, #9e120d);
 		font-size: clamp(2.6rem, 4.25vw, 4.5rem);
 		font-weight: 750;
 		letter-spacing: -0.035em;
@@ -717,7 +738,7 @@
 	}
 
 	.beto-conscious-section__button:focus-visible {
-		outline: 3px solid #fff;
+		outline: 3px solid #13454d;
 		outline-offset: 3px;
 	}
 
@@ -818,7 +839,7 @@
 	}
 
 	.beto-section-heading__button:focus-visible {
-		outline: 3px solid currentColor;
+		outline: 3px solid #13454d;
 		outline-offset: 3px;
 	}
 
@@ -1041,6 +1062,10 @@
 			padding: 8rem 1.25rem 8rem;
 		}
 
+		.beto-video-card--overlap + .beto-conscious-section {
+			padding-top: 8rem;
+		}
+
 		.beto-conscious-section__pattern {
 			inset-block: 4rem;
 			background-size: 12rem 11rem;
@@ -1103,6 +1128,66 @@
 			min-height: 0;
 			padding: 1.5rem;
 		}
+	}
+
+	.comment-reply-title {
+		margin-bottom: 0.5rem;
+		font-size: 1.5rem;
+		font-weight: 700;
+	}
+
+	.comment-form p {
+		margin: 0 0 1rem;
+	}
+
+	.comment-form label {
+		display: block;
+		margin-bottom: 0.25rem;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	.comment-form input:not([type="checkbox"]):not([type="submit"]),
+	.comment-form textarea {
+		width: 100%;
+		padding: 0.75rem 1rem;
+		border: 1px solid #13454d;
+		border-radius: 0.75rem;
+		background-color: #fff;
+		color: #13454d;
+		font-size: 0.875rem;
+	}
+
+	.comment-form-cookies-consent {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	.comment-form .comment-form-cookies-consent label {
+		margin: 0;
+		font-weight: 400;
+	}
+
+	.comment-form-cookies-consent input {
+		margin-top: 0.25rem;
+	}
+
+	.beto-comment-submit {
+		padding: 0.5rem 1.5rem;
+		border: 0;
+		border-radius: 999px;
+		background-color: #1a626c;
+		color: #fff;
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.comment-form input:focus-visible,
+	.comment-form textarea:focus-visible {
+		outline: 3px solid #13454d;
+		outline-offset: 2px;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

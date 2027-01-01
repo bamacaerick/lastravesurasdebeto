@@ -35,15 +35,9 @@ $title_id = wp_unique_id( 'beto-section-heading-' );
 			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core inner blocks render escaped content and the editor restricts allowed blocks. ?>
 		</div>
 	<?php endif; ?>
-	<?php if ( '' !== trim( $button_text ) ) : ?>
-		<?php if ( '' !== trim( $button_url ) ) : ?>
+	<?php if ( '' !== trim( $button_text ) && '' !== trim( $button_url ) ) : ?>
 		<a class="beto-section-heading__button" href="<?php echo esc_url( $button_url ); ?>" style="--beto-section-heading-button: <?php echo esc_attr( $button_color ); ?>;">
 			<?php echo esc_html( $button_text ); ?>
 		</a>
-		<?php else : ?>
-		<span class="beto-section-heading__button" style="--beto-section-heading-button: <?php echo esc_attr( $button_color ); ?>;">
-			<?php echo esc_html( $button_text ); ?>
-		</span>
-		<?php endif; ?>
 	<?php endif; ?>
 </header>

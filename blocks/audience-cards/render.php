@@ -46,27 +46,16 @@ $wrapper = get_block_wrapper_attributes( [ 'class' => 'beto-audience-cards' ] );
 						<?php endforeach; ?>
 					</ul>
 				<?php endif; ?>
-				<?php if ( '' !== trim( $button_text ) ) : ?>
+				<?php if ( '' !== trim( $button_text ) && '' !== trim( $button_url ) ) : ?>
 					<div class="beto-audience-cards__action">
-						<?php if ( '' !== trim( $button_url ) ) : ?>
-							<a class="beto-audience-cards__button" href="<?php echo esc_url( $button_url ); ?>">
-								<span><?php echo esc_html( $button_text ); ?></span>
-								<?php if ( $button_icon_url ) : ?>
-									<img src="<?php echo esc_url( $button_icon_url ); ?>" alt="" width="24" height="24" aria-hidden="true">
-								<?php else : ?>
-									<?php echo $button_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG filtered through an explicit wp_kses allowlist above. ?>
-								<?php endif; ?>
-							</a>
-						<?php else : ?>
-							<span class="beto-audience-cards__button">
-								<span><?php echo esc_html( $button_text ); ?></span>
-								<?php if ( $button_icon_url ) : ?>
-									<img src="<?php echo esc_url( $button_icon_url ); ?>" alt="" width="24" height="24" aria-hidden="true">
-								<?php else : ?>
-									<?php echo $button_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG filtered through an explicit wp_kses allowlist above. ?>
-								<?php endif; ?>
-							</span>
-						<?php endif; ?>
+						<a class="beto-audience-cards__button" href="<?php echo esc_url( $button_url ); ?>">
+							<span><?php echo esc_html( $button_text ); ?></span>
+							<?php if ( $button_icon_url ) : ?>
+								<img src="<?php echo esc_url( $button_icon_url ); ?>" alt="" width="24" height="24" aria-hidden="true">
+							<?php else : ?>
+								<?php echo $button_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG filtered through an explicit wp_kses allowlist above. ?>
+							<?php endif; ?>
+						</a>
 					</div>
 				<?php endif; ?>
 			</article>

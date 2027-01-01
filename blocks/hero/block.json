@@ -23,7 +23,7 @@
         },
         "buttonUrl": {
             "type": "string",
-            "default": "https://wa.me/"
+            "default": ""
         },
         "buttonColor": {
             "type": "string",

@@ -134,10 +134,10 @@
 						el(
 							'div',
 							{ className: 'beto-video-card__media' },
-							attributes.imageUrl ? el(
+							attributes.imageUrl || attributes.videoUrl ? el(
 								'button',
 								{ className: 'beto-video-card__play', type: 'button', onClick: function ( event ) { event.preventDefault(); } },
-								el( 'img', { className: 'beto-video-card__thumbnail', src: attributes.imageUrl, alt: attributes.imageAlt || '' } ),
+								attributes.imageUrl ? el( 'img', { className: 'beto-video-card__thumbnail', src: attributes.imageUrl, alt: attributes.imageAlt || '' } ) : el( 'span', { className: 'beto-video-card__thumbnail-placeholder' }, __( 'Sin miniatura', 'travesuras-de-beto' ) ),
 								el(
 									'span',
 									{ className: 'beto-video-card__play-icon', 'aria-hidden': true },

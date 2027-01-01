@@ -17,13 +17,25 @@ $button_color = isset( $attributes['buttonColor'] ) && is_string( $attributes['b
 	? sanitize_hex_color( $attributes['buttonColor'] )
 	: false;
 $button_color = $button_color ?: '#EF8E30';
+
+// Texto negro o blanco, según cuál contraste más con el color del botón.
+$hex = ltrim( $button_color, '#' );
+if ( 3 === strlen( $hex ) ) {
+	$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+}
+$luminance = 0;
+foreach ( [ 0.2126, 0.7152, 0.0722 ] as $index => $weight ) {
+	$channel    = hexdec( substr( $hex, $index * 2, 2 ) ) / 255;
+	$luminance += $weight * ( $channel <= 0.04045 ? $channel / 12.92 : ( ( $channel + 0.055 ) / 1.055 ) ** 2.4 );
+}
+$button_text_color = $luminance > 0.179 ? '#000000' : '#FFFFFF';
 $puppet_id    = isset( $attributes['puppetId'] ) ? absint( $attributes['puppetId'] ) : 0;
 $puppet_url   = isset( $attributes['puppetUrl'] ) && is_string( $attributes['puppetUrl'] ) ? $attributes['puppetUrl'] : '';
 $puppet_alt   = isset( $attributes['puppetAlt'] ) && is_string( $attributes['puppetAlt'] ) ? $attributes['puppetAlt'] : '';
 $title_id     = wp_unique_id( 'beto-hero-title-' );
 $wrapper      = get_block_wrapper_attributes( [
 	'class' => 'beto-hero',
-	'style' => '--beto-hero-button-color: ' . $button_color . ';',
+	'style' => '--beto-hero-button-color: ' . $button_color . '; --beto-hero-button-text: ' . $button_text_color . ';',
 ] );
 $section_label = '' !== trim( $title )
 	? 'aria-labelledby="' . esc_attr( $title_id ) . '"'

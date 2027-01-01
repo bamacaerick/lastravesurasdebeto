@@ -27,7 +27,7 @@
         },
         "textColor": {
             "type": "string",
-            "default": "#B51610"
+            "default": "#9E120D"
         },
         "backgroundImageId": {
             "type": "number",
