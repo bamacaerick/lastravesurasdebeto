@@ -7,6 +7,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Si la portada muestra las últimas entradas, usa el listado normal del blog.
+if ( is_home() ) {
+	get_template_part( 'index' );
+	return;
+}
+
 get_header();
 ?>
 <main id="main" class="site-main site-main--front">
