@@ -1,6 +1,6 @@
-# Las aventuras de Beto
+# Las travesuras de Beto
 
-Tema de WordPress de Las aventuras de Beto, construido con TailPress, Tailwind CSS v4 y Vite.
+Tema de WordPress de Las travesuras de Beto, construido con TailPress, Tailwind CSS v4 y Vite.
 
 ## Desarrollo
 

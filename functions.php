@@ -1,8 +1,8 @@
 <?php
 /**
- * Theme setup for Las aventuras de Beto.
+ * Theme setup for Las Travesuras de Beto.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -37,8 +37,8 @@ add_action( 'after_setup_theme', function () {
 	] );
 
 	register_nav_menus( [
-		'primary' => __( 'Menú principal', 'aventuras-de-beto' ),
-		'footer'  => __( 'Menú del pie', 'aventuras-de-beto' ),
+		'primary' => __( 'Menú principal', 'travesuras-de-beto' ),
+		'footer'  => __( 'Menú del pie', 'travesuras-de-beto' ),
 	] );
 } );
 

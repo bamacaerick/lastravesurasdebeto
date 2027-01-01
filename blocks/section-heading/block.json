@@ -1,13 +1,13 @@
 {
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
-    "name": "aventuras-de-beto/section-heading",
+    "name": "travesuras-de-beto/section-heading",
     "version": "1.0.0",
     "title": "Encabezado de sección",
     "category": "design",
     "icon": "heading",
     "description": "Título y texto introductorio centrados para una sección.",
-    "textdomain": "aventuras-de-beto",
+    "textdomain": "travesuras-de-beto",
     "attributes": {
         "title": {
             "type": "string",

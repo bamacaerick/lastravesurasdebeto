@@ -14,9 +14,9 @@
             "fluid": true,
             "fontFamilies": [
                 {
-                    "fontFamily": "ui-sans-serif, system-ui, sans-serif",
+                    "fontFamily": "'Poppins', ui-sans-serif, system-ui, sans-serif",
                     "slug": "sans-serif",
-                    "name": "Sans serif"
+                    "name": "Poppins"
                 },
                 {
                     "fontFamily": "ui-serif, Georgia, serif",

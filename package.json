@@ -1,10 +1,11 @@
 {
-  "name": "aventuras-de-beto",
+  "name": "travesuras-de-beto",
   "version": "1.0.0",
-  "description": "Tema de WordPress para Las aventuras de Beto",
+  "description": "Tema de WordPress para Las travesuras de Beto",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "build:watch": "vite build --watch"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",

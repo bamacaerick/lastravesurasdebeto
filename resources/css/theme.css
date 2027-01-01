@@ -1,5 +1,5 @@
 @theme {
-	--font-sans: ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 	--font-serif: ui-serif, Georgia, serif;
 	--container-content: 48rem;
 	--container-wide: 80rem;

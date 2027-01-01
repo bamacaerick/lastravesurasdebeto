@@ -2,7 +2,7 @@
 /**
  * Allow safe SVG uploads for block icons.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -46,13 +46,13 @@ add_filter( 'wp_handle_upload_prefilter', function ( $file ) {
 
 	$contents = isset( $file['tmp_name'] ) && is_readable( $file['tmp_name'] ) ? file_get_contents( $file['tmp_name'] ) : false;
 	if ( ! is_string( $contents ) || ! preg_match( '/<svg(?:\s|>)/i', $contents ) ) {
-		$file['error'] = __( 'El archivo no contiene un SVG válido.', 'aventuras-de-beto' );
+		$file['error'] = __( 'El archivo no contiene un SVG válido.', 'travesuras-de-beto' );
 		return $file;
 	}
 
 	$sanitized = wp_kses( $contents, beto_allowed_svg_tags() );
 	if ( ! preg_match( '/<svg(?:\s|>)/i', $sanitized ) || false === file_put_contents( $file['tmp_name'], $sanitized ) ) {
-		$file['error'] = __( 'No se pudo limpiar el SVG para subirlo de forma segura.', 'aventuras-de-beto' );
+		$file['error'] = __( 'No se pudo limpiar el SVG para subirlo de forma segura.', 'travesuras-de-beto' );
 	}
 
 	return $file;

@@ -2,7 +2,7 @@
 /**
  * Render the conscious section block.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  *
  * @var array $attributes Block attributes.
  */
@@ -96,8 +96,8 @@ if ( $image_id ) {
 	</div>
 
 	<?php if ( $embed_url ) : ?>
-		<dialog id="<?php echo esc_attr( $dialog_id ); ?>" class="beto-video-card__dialog" aria-label="<?php echo esc_attr( sprintf( __( 'Video: %s', 'aventuras-de-beto' ), wp_strip_all_tags( $title ) ) ); ?>">
-			<button class="beto-video-card__close" type="button" data-video-close aria-label="<?php esc_attr_e( 'Cerrar video', 'aventuras-de-beto' ); ?>">×</button>
+		<dialog id="<?php echo esc_attr( $dialog_id ); ?>" class="beto-video-card__dialog" aria-label="<?php echo esc_attr( sprintf( __( 'Video: %s', 'travesuras-de-beto' ), wp_strip_all_tags( $title ) ) ); ?>">
+			<button class="beto-video-card__close" type="button" data-video-close aria-label="<?php esc_attr_e( 'Cerrar video', 'travesuras-de-beto' ); ?>">×</button>
 			<div class="beto-video-card__frame-wrap">
 				<iframe title="<?php echo esc_attr( wp_strip_all_tags( $title ) ); ?>" src="about:blank" data-video-frame allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 			</div>

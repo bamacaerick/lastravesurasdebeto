@@ -12,7 +12,7 @@
 	var ColorPalette = wp.components.ColorPalette;
 	var __ = wp.i18n.__;
 
-	registerBlockType( 'aventuras-de-beto/hero', {
+	registerBlockType( 'travesuras-de-beto/hero', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
@@ -21,13 +21,14 @@
 				style: { '--beto-hero-button-color': attributes.buttonColor || '#EF8E30' },
 			} );
 			var cloudNames = [
-				'cloud-primary.png',
-				'cloud-primary-1.png',
-				'cloud-secondary.png',
-				'cloud-secondary-1.png',
-				'cloud-secondary-2.png',
-				'cloud-tertiary.png',
-				'cloud-extra.png',
+				'cloud-one.svg',
+				'cloud-two.svg',
+				'cloud-three.svg',
+				'cloud-four.svg',
+				'cloud-five.svg',
+				'cloud-six.svg',
+				'cloud-seven.svg',
+				'cloud-eight.svg',
 			];
 
 			return el(
@@ -38,7 +39,7 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Imagen de Beto', 'aventuras-de-beto' ), initialOpen: true },
+						{ title: __( 'Imagen de Beto', 'travesuras-de-beto' ), initialOpen: true },
 						el(
 							MediaUploadCheck,
 							null,
@@ -56,7 +57,7 @@
 									return el(
 										Button,
 										{ variant: 'secondary', onClick: mediaUpload.open, className: 'beto-hero-editor__media-button' },
-										attributes.puppetId ? __( 'Cambiar imagen de Beto', 'aventuras-de-beto' ) : __( 'Seleccionar imagen de Beto', 'aventuras-de-beto' )
+										attributes.puppetId ? __( 'Cambiar imagen de Beto', 'travesuras-de-beto' ) : __( 'Seleccionar imagen de Beto', 'travesuras-de-beto' )
 									);
 								},
 							} )
@@ -70,38 +71,38 @@
 									setAttributes( { puppetId: 0, puppetUrl: '', puppetAlt: 'Beto' } );
 								},
 							},
-							__( 'Quitar imagen', 'aventuras-de-beto' )
+							__( 'Quitar imagen', 'travesuras-de-beto' )
 						) : null,
 						attributes.puppetId ? el( TextControl, {
-							label: __( 'Texto alternativo', 'aventuras-de-beto' ),
+							label: __( 'Texto alternativo', 'travesuras-de-beto' ),
 							value: attributes.puppetAlt,
 							onChange: function ( value ) { setAttributes( { puppetAlt: value } ); },
 						} ) : null
 					),
 					el(
 						PanelBody,
-						{ title: __( 'Botón de WhatsApp', 'aventuras-de-beto' ), initialOpen: false },
+						{ title: __( 'Botón de WhatsApp', 'travesuras-de-beto' ), initialOpen: false },
 						el( TextControl, {
-							label: __( 'Texto del botón', 'aventuras-de-beto' ),
+							label: __( 'Texto del botón', 'travesuras-de-beto' ),
 							value: attributes.buttonText,
 							onChange: function ( value ) { setAttributes( { buttonText: value } ); },
 						} ),
 						el( TextControl, {
-							label: __( 'Enlace de WhatsApp', 'aventuras-de-beto' ),
-							help: __( 'Usa un enlace como https://wa.me/50212345678.', 'aventuras-de-beto' ),
+							label: __( 'Enlace de WhatsApp', 'travesuras-de-beto' ),
+							help: __( 'Usa un enlace como https://wa.me/50212345678.', 'travesuras-de-beto' ),
 							type: 'url',
 							value: attributes.buttonUrl,
 							onChange: function ( value ) { setAttributes( { buttonUrl: value } ); },
 						} ),
-						el( 'p', { className: 'components-base-control__label' }, __( 'Color del botón', 'aventuras-de-beto' ) ),
+						el( 'p', { className: 'components-base-control__label' }, __( 'Color del botón', 'travesuras-de-beto' ) ),
 						el( ColorPalette, {
 							value: attributes.buttonColor,
 							clearable: false,
 							disableCustomColors: false,
 							colors: [
-								{ name: __( 'Naranja Beto', 'aventuras-de-beto' ), color: '#EF8E30' },
-								{ name: __( 'Verde azulado', 'aventuras-de-beto' ), color: '#13454D' },
-								{ name: __( 'Amarillo', 'aventuras-de-beto' ), color: '#FFE900' },
+								{ name: __( 'Naranja Beto', 'travesuras-de-beto' ), color: '#EF8E30' },
+								{ name: __( 'Verde azulado', 'travesuras-de-beto' ), color: '#13454D' },
+								{ name: __( 'Amarillo', 'travesuras-de-beto' ), color: '#FFE900' },
 							],
 							onChange: function ( value ) { if ( value ) { setAttributes( { buttonColor: value } ); } },
 						} )
@@ -115,7 +116,7 @@
 						'div',
 						{ className: 'beto-hero__clouds', 'aria-hidden': true },
 						cloudNames.map( function ( cloud, index ) {
-							return el( 'span', { key: cloud, className: 'beto-hero__cloud beto-hero__cloud--' + [ 'one', 'two', 'three', 'four', 'five', 'six', 'seven' ][ index ] },
+							return el( 'span', { key: cloud, className: 'beto-hero__cloud beto-hero__cloud--' + [ 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' ][ index ] },
 								el( 'img', { src: window.BetoHeroBlock.cloudBase + cloud, alt: '', width: 300, height: 160 } )
 							);
 						} )
@@ -131,7 +132,7 @@
 								className: 'beto-hero__title',
 								value: attributes.title,
 								allowedFormats: [ 'core/bold', 'core/italic' ],
-								placeholder: __( 'Escribe el título…', 'aventuras-de-beto' ),
+								placeholder: __( 'Escribe el título…', 'travesuras-de-beto' ),
 								onChange: function ( value ) { setAttributes( { title: value } ); },
 							} ),
 							el( RichText, {
@@ -139,7 +140,7 @@
 								className: 'beto-hero__content',
 								value: attributes.content,
 								allowedFormats: [ 'core/bold', 'core/italic', 'core/link' ],
-								placeholder: __( 'Escribe el contenido…', 'aventuras-de-beto' ),
+								placeholder: __( 'Escribe el contenido…', 'travesuras-de-beto' ),
 								onChange: function ( value ) { setAttributes( { content: value } ); },
 							} ),
 							el(
@@ -157,7 +158,7 @@
 						el(
 							'div',
 							{ className: 'beto-hero__visual' },
-							attributes.puppetUrl ? el( 'img', { className: 'beto-hero__puppet', src: attributes.puppetUrl, alt: attributes.puppetAlt || 'Beto' } ) : el( 'div', { className: 'beto-hero__image-placeholder' }, __( 'Selecciona aquí la imagen de Beto', 'aventuras-de-beto' ) )
+							attributes.puppetUrl ? el( 'img', { className: 'beto-hero__puppet', src: attributes.puppetUrl, alt: attributes.puppetAlt || 'Beto' } ) : el( 'div', { className: 'beto-hero__image-placeholder' }, __( 'Selecciona aquí la imagen de Beto', 'travesuras-de-beto' ) )
 						)
 					)
 				)

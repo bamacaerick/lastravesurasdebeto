@@ -1,8 +1,8 @@
-# Las aventuras de Beto
+# Las travesuras de Beto
 
 ## Proyecto
 
-Este repositorio contiene el tema de WordPress de **Las aventuras de Beto**. Es una base limpia; no presupongas contenido, marca, paleta, tipografías, páginas ni funcionalidades hasta que se definan para el proyecto.
+Este repositorio contiene el tema de WordPress de **Las travesuras de Beto**. Es una base limpia; no presupongas contenido, marca, paleta, tipografías, páginas ni funcionalidades hasta que se definan para el proyecto.
 
 ## Tecnologías y estructura
 
@@ -16,7 +16,7 @@ Este repositorio contiene el tema de WordPress de **Las aventuras de Beto**. Es 
 ## Reglas de trabajo
 
 - Mantén el código y los textos nuevos en español, salvo que el contexto pida otro idioma.
-- Usa el dominio de traducción `aventuras-de-beto` para textos del tema.
+- Usa el dominio de traducción `travesuras-de-beto` para textos del tema.
 - Conserva la compatibilidad con las APIs y convenciones de WordPress.
 - En PHP, protege los archivos ejecutables con `defined( 'ABSPATH' ) || exit;` y escapa los valores al imprimirlos.
 - Mantén `functions.php` limitado a la configuración del tema y a la carga de assets; coloca funcionalidades nuevas en archivos separados dentro de `inc/` cuando hagan falta.

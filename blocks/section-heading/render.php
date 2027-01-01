@@ -2,7 +2,7 @@
 /**
  * Render the section heading block.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  *
  * @var array $attributes Block attributes.
  * @var string $content   Rendered inner blocks.

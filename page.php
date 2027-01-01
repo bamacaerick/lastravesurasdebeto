@@ -2,7 +2,7 @@
 /**
  * Static page template.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  */
 
 defined( 'ABSPATH' ) || exit;

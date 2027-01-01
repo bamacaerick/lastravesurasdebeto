@@ -2,7 +2,7 @@
 /**
  * Render the audience cards block.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  *
  * @var array $attributes Block attributes.
  */

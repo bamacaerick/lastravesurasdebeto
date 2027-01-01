@@ -14,7 +14,7 @@
 	var ColorPalette = wp.components.ColorPalette;
 	var __ = wp.i18n.__;
 
-	registerBlockType( 'aventuras-de-beto/video-card', {
+	registerBlockType( 'travesuras-de-beto/video-card', {
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
@@ -32,38 +32,38 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Diseño de la tarjeta', 'aventuras-de-beto' ), initialOpen: true },
+						{ title: __( 'Diseño de la tarjeta', 'travesuras-de-beto' ), initialOpen: true },
 						el( RadioControl, {
-							label: __( 'Ubicación de la miniatura', 'aventuras-de-beto' ),
+							label: __( 'Ubicación de la miniatura', 'travesuras-de-beto' ),
 							selected: attributes.mediaSide,
 							options: [
-								{ label: __( 'Imagen a la derecha', 'aventuras-de-beto' ), value: 'right' },
-								{ label: __( 'Imagen a la izquierda', 'aventuras-de-beto' ), value: 'left' },
+								{ label: __( 'Imagen a la derecha', 'travesuras-de-beto' ), value: 'right' },
+								{ label: __( 'Imagen a la izquierda', 'travesuras-de-beto' ), value: 'left' },
 							],
 							onChange: function ( value ) { setAttributes( { mediaSide: value } ); },
 						} ),
 						el( ToggleControl, {
-							label: __( 'Superponer entre secciones', 'aventuras-de-beto' ),
+							label: __( 'Superponer entre secciones', 'travesuras-de-beto' ),
 							checked: attributes.overlap,
 							onChange: function ( value ) { setAttributes( { overlap: value } ); },
 						} ),
-						el( 'p', { className: 'components-base-control__label' }, __( 'Color de fondo', 'aventuras-de-beto' ) ),
+						el( 'p', { className: 'components-base-control__label' }, __( 'Color de fondo', 'travesuras-de-beto' ) ),
 						el( ColorPalette, {
 							value: attributes.backgroundColor,
 							clearable: false,
 							disableCustomColors: false,
 							colors: [
-								{ name: __( 'Amarillo Beto', 'aventuras-de-beto' ), color: '#FFE900' },
-								{ name: __( 'Celeste', 'aventuras-de-beto' ), color: '#A3D9E9' },
-								{ name: __( 'Durazno', 'aventuras-de-beto' ), color: '#F7BF8D' },
-								{ name: __( 'Crema', 'aventuras-de-beto' ), color: '#FFFEEC' },
+								{ name: __( 'Amarillo Beto', 'travesuras-de-beto' ), color: '#FFE900' },
+								{ name: __( 'Celeste', 'travesuras-de-beto' ), color: '#A3D9E9' },
+								{ name: __( 'Durazno', 'travesuras-de-beto' ), color: '#F7BF8D' },
+								{ name: __( 'Crema', 'travesuras-de-beto' ), color: '#FFFEEC' },
 							],
 							onChange: function ( value ) { if ( value ) { setAttributes( { backgroundColor: value } ); } },
 						} )
 					),
 					el(
 						PanelBody,
-						{ title: __( 'Miniatura y video', 'aventuras-de-beto' ), initialOpen: true },
+						{ title: __( 'Miniatura y video', 'travesuras-de-beto' ), initialOpen: true },
 						el(
 							MediaUploadCheck,
 							null,
@@ -81,7 +81,7 @@
 									return el(
 										Button,
 										{ variant: 'secondary', onClick: mediaUpload.open },
-										attributes.imageId ? __( 'Cambiar miniatura', 'aventuras-de-beto' ) : __( 'Seleccionar miniatura', 'aventuras-de-beto' )
+										attributes.imageId ? __( 'Cambiar miniatura', 'travesuras-de-beto' ) : __( 'Seleccionar miniatura', 'travesuras-de-beto' )
 									);
 								},
 							} )
@@ -90,15 +90,15 @@
 							variant: 'link',
 							isDestructive: true,
 							onClick: function () { setAttributes( { imageId: 0, imageUrl: '', imageAlt: '' } ); },
-						}, __( 'Quitar miniatura', 'aventuras-de-beto' ) ) : null,
+						}, __( 'Quitar miniatura', 'travesuras-de-beto' ) ) : null,
 						attributes.imageId ? el( TextControl, {
-							label: __( 'Texto alternativo de la miniatura', 'aventuras-de-beto' ),
+							label: __( 'Texto alternativo de la miniatura', 'travesuras-de-beto' ),
 							value: attributes.imageAlt,
 							onChange: function ( value ) { setAttributes( { imageAlt: value } ); },
 						} ) : null,
 						el( TextControl, {
-							label: __( 'Enlace del video de YouTube', 'aventuras-de-beto' ),
-							help: __( 'Pega el enlace normal, corto o de inserción de YouTube.', 'aventuras-de-beto' ),
+							label: __( 'Enlace del video de YouTube', 'travesuras-de-beto' ),
+							help: __( 'Pega el enlace normal, corto o de inserción de YouTube.', 'travesuras-de-beto' ),
 							type: 'url',
 							value: attributes.videoUrl,
 							onChange: function ( value ) { setAttributes( { videoUrl: value } ); },
@@ -119,7 +119,7 @@
 								className: 'beto-video-card__title',
 								value: attributes.title,
 								allowedFormats: [ 'core/bold', 'core/italic' ],
-								placeholder: __( 'Escribe el título…', 'aventuras-de-beto' ),
+								placeholder: __( 'Escribe el título…', 'travesuras-de-beto' ),
 								onChange: function ( value ) { setAttributes( { title: value } ); },
 							} ),
 							el( RichText, {
@@ -127,7 +127,7 @@
 								className: 'beto-video-card__content',
 								value: attributes.content,
 								allowedFormats: [ 'core/bold', 'core/italic', 'core/link' ],
-								placeholder: __( 'Escribe el contenido…', 'aventuras-de-beto' ),
+								placeholder: __( 'Escribe el contenido…', 'travesuras-de-beto' ),
 								onChange: function ( value ) { setAttributes( { content: value } ); },
 							} )
 						),
@@ -143,7 +143,7 @@
 									{ className: 'beto-video-card__play-icon', 'aria-hidden': true },
 									el( 'svg', { viewBox: '0 0 28 20', focusable: false }, el( 'path', { d: 'M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9ZM11.2 14.3V5.7l7.3 4.3-7.3 4.3Z', fill: 'currentColor' } ) )
 								)
-							) : el( 'div', { className: 'beto-video-card__thumbnail-placeholder' }, __( 'Selecciona la miniatura del video', 'aventuras-de-beto' ) )
+							) : el( 'div', { className: 'beto-video-card__thumbnail-placeholder' }, __( 'Selecciona la miniatura del video', 'travesuras-de-beto' ) )
 						)
 					)
 				)

@@ -2,7 +2,7 @@
 /**
  * Render the section background container.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  *
  * @var array  $attributes Block attributes.
  * @var string $content    Rendered inner blocks.

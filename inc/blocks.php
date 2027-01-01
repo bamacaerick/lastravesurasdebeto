@@ -2,7 +2,7 @@
 /**
  * Register the theme's custom Gutenberg blocks.
  *
- * @package AventurasDeBeto
+ * @package TravesurasDeBeto
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -48,7 +48,7 @@ add_action( 'init', function () {
 
 	foreach ( $blocks as $slug ) {
 		$editor_file = get_theme_file_path( '/blocks/' . $slug . '/editor.js' );
-		$editor_handle = 'aventuras-de-beto-' . $slug . '-editor';
+		$editor_handle = 'travesuras-de-beto-' . $slug . '-editor';
 
 		wp_register_script(
 			$editor_handle,
