@@ -32,6 +32,10 @@ $button_text_color = $luminance > 0.179 ? '#000000' : '#FFFFFF';
 $puppet_id    = isset( $attributes['puppetId'] ) ? absint( $attributes['puppetId'] ) : 0;
 $puppet_url   = isset( $attributes['puppetUrl'] ) && is_string( $attributes['puppetUrl'] ) ? $attributes['puppetUrl'] : '';
 $puppet_alt   = isset( $attributes['puppetAlt'] ) && is_string( $attributes['puppetAlt'] ) ? $attributes['puppetAlt'] : '';
+// Onda inferior: la subida por el editor o, si no hay, la del tema.
+$wave_id  = isset( $attributes['waveId'] ) ? absint( $attributes['waveId'] ) : 0;
+$wave_url = $wave_id ? wp_get_attachment_url( $wave_id ) : false;
+$wave_url = $wave_url ?: get_theme_file_uri( '/resources/images/hero/light-sky.svg' );
 $title_id     = wp_unique_id( 'beto-hero-title-' );
 $wrapper      = get_block_wrapper_attributes( [
 	'class' => 'beto-hero',
@@ -107,5 +111,5 @@ $clouds = [
 	</div>
 </section>
 <div class="beto-hero__divider" aria-hidden="true">
-	<img src="<?php echo esc_url( get_theme_file_uri( '/resources/images/hero/light-sky.svg' ) ); ?>" alt="" width="1728" height="153" decoding="async">
+	<img src="<?php echo esc_url( $wave_url ); ?>" alt="" width="1728" height="153" decoding="async">
 </div>
