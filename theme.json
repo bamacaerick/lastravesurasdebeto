@@ -3,6 +3,22 @@
     "version": 3,
     "settings": {
         "appearanceTools": true,
+        "color": {
+            "defaultPalette": false,
+            "palette": [
+                { "name": "Verde azulado", "slug": "verde-azulado", "color": "#13454D" },
+                { "name": "Turquesa oscuro", "slug": "turquesa", "color": "#1A626C" },
+                { "name": "Naranja Beto", "slug": "naranja", "color": "#EF8E30" },
+                { "name": "Rojo Beto", "slug": "rojo", "color": "#9E120D" },
+                { "name": "Durazno", "slug": "durazno", "color": "#F7BF8D" },
+                { "name": "Celeste", "slug": "celeste", "color": "#A3D9E9" },
+                { "name": "Celeste claro", "slug": "celeste-claro", "color": "#9DDEE5" },
+                { "name": "Amarillo Beto", "slug": "amarillo", "color": "#FFE900" },
+                { "name": "Crema", "slug": "crema", "color": "#FFFEEC" },
+                { "name": "Blanco", "slug": "blanco", "color": "#FFFFFF" },
+                { "name": "Negro", "slug": "negro", "color": "#000000" }
+            ]
+        },
         "layout": {
             "contentSize": "48rem",
             "wideSize": "80rem"

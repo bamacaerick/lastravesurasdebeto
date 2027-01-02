@@ -1,0 +1,223 @@
+/* Sección naranja. */
+@layer components {
+	.beto-conscious-section {
+		isolation: isolate;
+		background-color: var(--beto-conscious-bg, #f7bf8d);
+		min-height: 45rem;
+		color: var(--beto-conscious-text, #9e120d);
+		z-index: 0;
+		padding: 10rem 1.5rem;
+		position: relative;
+		overflow: hidden;
+	}
+
+	/* Solo se superpone cuando le precede una tarjeta de video superpuesta. */
+	.beto-video-card--overlap + .beto-conscious-section {
+		margin-top: -194px;
+		padding-top: 14rem;
+	}
+
+	.beto-conscious-section::after {
+		position: absolute;
+		z-index: 1;
+		right: 0;
+		left: 0;
+		width: 100%;
+		content: '';
+		pointer-events: none;
+	}
+
+	.beto-conscious-section__background {
+		position: absolute;
+		z-index: 0;
+		inset: 0;
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: cover;
+		pointer-events: none;
+	}
+
+	.beto-conscious-section::after {
+		bottom: 0;
+		aspect-ratio: 1728 / 100;
+		background-image: url('../images/sections/conscious-bottom-wave.png');
+		background-position: center bottom;
+		background-repeat: no-repeat;
+		background-size: 100% 100%;
+	}
+
+	.beto-conscious-section__pattern {
+		position: absolute;
+		z-index: 2;
+		inset: 6rem 0 5rem;
+		background-image: url('../images/sections/tv-pattern.svg');
+		background-repeat: repeat;
+		background-position: 0 0;
+		background-size: 15rem 13.75rem;
+		opacity: 0.55;
+		pointer-events: none;
+	}
+
+	.beto-conscious-section__inner {
+		position: relative;
+		z-index: 3;
+		display: grid;
+		width: min(100%, 76rem);
+		min-height: 27rem;
+		margin-inline: auto;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		align-items: center;
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	.beto-conscious-section__visual {
+		display: flex;
+		min-height: 28rem;
+		align-items: end;
+		justify-content: center;
+	}
+
+	.beto-conscious-section__image {
+		display: block;
+		width: 100%;
+		max-width: 35rem;
+		max-height: 39rem;
+		object-fit: contain;
+		object-position: center bottom;
+	}
+
+	.beto-conscious-section__image-placeholder {
+		display: grid;
+		width: min(100%, 30rem);
+		min-height: 27rem;
+		place-items: center;
+		border: 2px dashed rgb(181 22 16 / 35%);
+		border-radius: 2rem;
+		color: currentColor;
+		font-weight: 600;
+	}
+
+	.beto-conscious-section--image-right .beto-conscious-section__visual {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	.beto-conscious-section--image-right .beto-conscious-section__copy {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.beto-conscious-section__copy {
+		max-width: 43rem;
+	}
+
+	.beto-conscious-section__title {
+		margin: 0 0 1rem;
+		color: var(--beto-conscious-text, #9e120d);
+		font-size: clamp(2.6rem, 4.25vw, 4.5rem);
+		font-weight: 750;
+		letter-spacing: -0.035em;
+		line-height: 0.98;
+	}
+
+	.beto-conscious-section__content {
+		font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+		line-height: 1.45;
+	}
+
+	.beto-conscious-section__content p {
+		margin-block: 0 1.05rem;
+	}
+
+	.beto-conscious-section__button {
+		display: inline-flex;
+		min-height: 3.75rem;
+		align-items: center;
+		justify-content: center;
+		gap: 0.85rem;
+		margin-top: 0.5rem;
+		padding: 0.8rem 1.5rem;
+		border: 0;
+		border-radius: 0.8rem;
+		background-color: #1a626c;
+		color: #fff;
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.2;
+		cursor: pointer;
+		transition: filter 180ms ease, transform 180ms ease;
+	}
+
+	.beto-conscious-section__button:hover {
+		filter: brightness(0.92);
+		transform: translateY(-2px);
+	}
+
+	.beto-conscious-section__button:focus-visible {
+		outline: 3px solid #13454d;
+		outline-offset: 3px;
+	}
+
+	.beto-conscious-section__button svg {
+		width: 1.6rem;
+		height: 1.2rem;
+	}
+
+	@media (max-width: 760px) {
+		.beto-conscious-section {
+			min-height: 0;
+			padding: 8rem 1.25rem 8rem;
+		}
+
+		.beto-video-card--overlap + .beto-conscious-section {
+			padding-top: 8rem;
+		}
+
+		.beto-conscious-section__pattern {
+			inset-block: 4rem;
+			background-size: 12rem 11rem;
+		}
+
+		.beto-conscious-section__inner {
+			min-height: 0;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+		}
+
+		.beto-conscious-section__visual,
+		.beto-conscious-section--image-right .beto-conscious-section__visual {
+			grid-column: 1;
+			grid-row: 1;
+			min-height: 21rem;
+		}
+
+		.beto-conscious-section__copy,
+		.beto-conscious-section--image-right .beto-conscious-section__copy {
+			grid-column: 1;
+			grid-row: 2;
+			margin-inline: auto;
+		}
+
+		.beto-conscious-section__image {
+			max-height: 30rem;
+		}
+
+		.beto-conscious-section__image-placeholder {
+			min-height: 19rem;
+		}
+
+		.beto-conscious-section__title {
+			font-size: clamp(2.5rem, 10vw, 4rem);
+		}
+
+		.beto-conscious-section__content {
+			font-size: 1.05rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.beto-conscious-section__button {
+			transition: none;
+		}
+	}
+}

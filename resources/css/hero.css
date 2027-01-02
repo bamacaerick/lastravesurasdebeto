@@ -1,0 +1,338 @@
+/* Bloque hero. */
+@layer components {
+	.beto-hero {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		min-height: clamp(620px, calc(100svh - 220px), 760px);
+		align-items: center;
+		overflow: hidden;
+		padding: clamp(16rem, 20vw, 19rem) 1.5rem 4rem;
+		background-color: var(--beto-hero-sky);
+		color: var(--beto-hero-text);
+	}
+
+	.beto-hero__divider {
+		position: relative;
+		width: 100%;
+		margin-bottom: -8.8542vw;
+		pointer-events: none;
+		line-height: 0;
+		z-index: 9;
+	}
+
+	.beto-hero__divider img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.beto-hero__sun {
+		position: absolute;
+		z-index: -1;
+		top: -14rem;
+		left: -14rem;
+		width: clamp(18rem, 26vw, 28rem);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background-color: #FFEC00;
+	}
+
+	.beto-hero__clouds {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.beto-hero__cloud {
+		position: absolute;
+		display: block;
+		width: var(--cloud-width, 13rem);
+		opacity: 0.96;
+		animation: beto-cloud-float var(--cloud-duration, 34s) ease-in-out var(--cloud-delay, 0s) infinite;
+		will-change: transform;
+	}
+
+	.beto-hero__cloud img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.beto-hero__cloud--one {
+		--cloud-width: 226px;
+		--cloud-duration: 12s;
+		--cloud-delay: -8s;
+		left: -2%;
+		top: 16%;
+	}
+
+	.beto-hero__cloud--two {
+		--cloud-width: clamp(5rem, 9vw, 10rem);
+		--cloud-duration: 13s;
+		--cloud-delay: -17s;
+		left: 11%;
+		top: 33%;
+	}
+
+	.beto-hero__cloud--three {
+		--cloud-width: 113px;
+		--cloud-duration: 14s;
+		--cloud-delay: -27s;
+		left: 27%;
+		top: 42%;
+	}
+
+	.beto-hero__cloud--four {
+		--cloud-width: 289px;
+		--cloud-duration: 12s;
+		--cloud-delay: -11s;
+		left: 25%;
+		top: 13%;
+	}
+
+	.beto-hero__cloud--five {
+		--cloud-width: 220px;
+		--cloud-duration: 13s;
+		--cloud-delay: -22s;
+		left: 64%;
+		top: 23%;
+	}
+
+	.beto-hero__cloud--six {
+		--cloud-width: 293px;
+		--cloud-duration: 14s;
+		--cloud-delay: -31s;
+		left: 75%;
+		top: 30%;
+	}
+
+	.beto-hero__cloud--seven {
+		--cloud-width: 89px;
+		--cloud-duration: 12s;
+		--cloud-delay: -14s;
+		left: 79%;
+		top: 8%;
+	}
+
+	.beto-hero__cloud--eight {
+		--cloud-width: 199px;
+		--cloud-duration: 12s;
+		--cloud-delay: -14s;
+		right: 1%;
+		top: 16%;
+	}
+
+	.beto-hero__inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		width: min(100%, 76rem);
+		margin-inline: auto;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		align-items: center;
+		gap: clamp(2rem, 5vw, 5rem);
+	}
+
+	.beto-hero__copy {
+		max-width: 36rem;
+	}
+
+	.beto-hero__title {
+		margin: 0 0 1rem;
+		color: var(--beto-hero-text);
+		font-size: clamp(2.75rem, 4.35vw, 4.5rem);
+		font-weight: 750;
+		letter-spacing: -0.035em;
+		line-height: 0.98;
+	}
+
+	.beto-hero__content {
+		max-width: 34rem;
+		font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+		line-height: 1.45;
+	}
+
+	.beto-hero__content > :first-child {
+		margin-top: 0;
+	}
+
+	.beto-hero__content > :last-child {
+		margin-bottom: 0;
+	}
+
+	.beto-hero__button {
+		display: inline-flex;
+		min-height: 3.75rem;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		margin-top: 1.75rem;
+		padding: 0.8rem 1.5rem;
+		border-radius: 0.8rem;
+		background-color: var(--beto-hero-button-color, #ef8e30);
+		color: var(--beto-hero-button-text, #000);
+		font-size: 1.05rem;
+		font-weight: 700;
+		line-height: 1.2;
+		text-decoration: none;
+		transition: filter 180ms ease, transform 180ms ease;
+	}
+
+	.beto-hero__button:hover {
+		filter: brightness(0.94);
+		transform: translateY(-2px);
+	}
+
+	.beto-hero__button:focus-visible {
+		outline: 3px solid #13454d;
+		outline-offset: 3px;
+	}
+
+	.beto-hero__button-icon {
+		width: 1.75rem;
+		height: 1.75rem;
+		flex: 0 0 auto;
+	}
+
+	.beto-hero__visual {
+		position: relative;
+		display: flex;
+		min-height: 30rem;
+		align-items: end;
+		justify-content: center;
+	}
+
+	.beto-hero__puppet {
+		display: block;
+		position: relative;
+		top: 4rem;
+		width: 100%;
+		max-width: 39rem;
+		max-height: 35rem;
+		object-fit: contain;
+		object-position: center bottom;
+	}
+
+	.beto-hero__image-placeholder {
+		display: grid;
+		width: 100%;
+		min-height: 26rem;
+		place-items: center;
+		border: 2px dashed rgb(19 69 77 / 35%);
+		border-radius: 1.5rem;
+		color: var(--beto-hero-text);
+		font-weight: 600;
+	}
+
+	@keyframes beto-cloud-float {
+		0%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
+		25% { transform: translate3d(0.35rem, -0.45rem, 0) rotate(0.35deg); }
+		50% { transform: translate3d(0, -0.8rem, 0) rotate(0); }
+		75% { transform: translate3d(-0.35rem, -0.4rem, 0) rotate(-0.35deg); }
+	}
+
+	@media (max-width: 760px) {
+		.beto-hero {
+			min-height: 0;
+			padding: 11rem 1.25rem 3rem;
+		}
+
+		.beto-hero__sun {
+			top: -8rem;
+			left: -9rem;
+			width: 19rem;
+		}
+
+		.beto-hero__inner {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1rem;
+		}
+
+		.beto-hero__copy {
+			position: relative;
+			z-index: 1;
+			max-width: 38rem;
+			margin-inline: auto;
+		}
+
+		.beto-hero__title {
+			font-size: clamp(2.5rem, 10vw, 4rem);
+		}
+
+		.beto-hero__content {
+			font-size: 1.05rem;
+		}
+
+		.beto-hero__visual {
+			min-height: 22rem;
+		}
+
+		.beto-hero__puppet {
+			max-height: min(70vh, 34rem);
+		}
+
+		.beto-hero__image-placeholder {
+			min-height: 20rem;
+		}
+
+		.beto-hero__cloud--one {
+			--cloud-width: clamp(8rem, 13vw, 14rem);
+			top: 33%;
+			left: 1%;
+		}
+
+		.beto-hero__cloud--two {
+			--cloud-width: clamp(9rem, 18vw, 19rem);
+			top: 29%;
+			left: 62%;
+		}
+
+		.beto-hero__cloud--three {
+			--cloud-width: clamp(8rem, 15vw, 16rem);
+			top: 37%;
+			left: 74%;
+		}
+
+		.beto-hero__cloud--four {
+			--cloud-width: clamp(5rem, 9vw, 10rem);
+			top: 6%;
+			left: -10%;
+		}
+
+		.beto-hero__cloud--five {
+			--cloud-width: clamp(6rem, 11vw, 12rem);
+			top: 0;
+			left: 24%;
+		}
+
+		.beto-hero__cloud--six {
+			--cloud-width: clamp(10rem, 19vw, 21rem);
+			top: 18%;
+			left: 70%;
+		}
+
+		.beto-hero__cloud--seven {
+			--cloud-width: clamp(8rem, 12vw, 13rem);
+			top: 48%;
+			left: 39%;
+		}
+
+		.beto-hero__cloud--eight {
+			--cloud-width: clamp(8rem, 12vw, 13rem);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.beto-hero__cloud {
+			animation: none;
+			will-change: auto;
+		}
+
+		.beto-hero__button {
+			transition: none;
+		}
+	}
+}

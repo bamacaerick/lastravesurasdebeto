@@ -1,4 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&display=swap');
 @import 'tailwindcss';
 @import './theme.css';
-@import './custom.css';
+@import './site.css';
+@import './hero.css';
+@import './video-card.css';
+@import './conscious-section.css';
+@import './section.css';
+@import './section-heading.css';
+@import './audience-cards.css';
+@import './comments.css';
+@import './editor.css';
