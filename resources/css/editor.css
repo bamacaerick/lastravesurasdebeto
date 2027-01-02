@@ -17,3 +17,25 @@
 .editor-styles-wrapper .is-root-container > .wp-block[data-type^="travesuras-de-beto/"]:not(.beto-video-card--overlap) {
 	margin-block: 0;
 }
+
+/*
+ * El editor de WordPress trae estilos propios para títulos, listas y enlaces que ganan a los
+ * del tema, porque estos van dentro de @layer. revert-layer los anula dentro de los bloques
+ * de Beto y deja los mismos valores que en el sitio.
+ */
+.editor-styles-wrapper [data-type^="travesuras-de-beto/"] :is(h1, h2, h3, p, ul, ol, li, a, img, figure) {
+	margin: revert-layer;
+	padding: revert-layer;
+	color: revert-layer;
+	font-size: revert-layer;
+	font-weight: revert-layer;
+	line-height: revert-layer;
+	letter-spacing: revert-layer;
+	list-style: revert-layer;
+	text-decoration: revert-layer;
+}
+
+/* El editor envuelve el texto de cada elemento de lista; sin esto la viñeta queda en otra línea. */
+.editor-styles-wrapper .beto-section-heading__inner-content li > :first-child {
+	display: inline;
+}
