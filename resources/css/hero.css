@@ -237,7 +237,8 @@
 	@media (max-width: 760px) {
 		.beto-hero {
 			min-height: 0;
-			padding: 11rem 1.25rem 3rem;
+			/* Deja libre el alto del logo, que flota sobre el hero. */
+			padding: 14rem 1.25rem 3rem;
 		}
 
 		.beto-hero__sun {
@@ -267,7 +268,7 @@
 		}
 
 		.beto-hero__visual {
-			min-height: 22rem;
+			min-height: 0;
 		}
 
 		.beto-hero__puppet {

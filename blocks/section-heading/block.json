@@ -17,6 +17,11 @@
             "type": "string",
             "default": "Las Travesuras de Beto está pensado para que los niños puedan disfrutarlo, pero también para que padres, iglesias, escuelas y otros puedan participar."
         },
+        "textAlign": {
+            "type": "string",
+            "enum": ["center", "left"],
+            "default": "center"
+        },
         "titleColor": {
             "type": "string",
             "default": "#13454D"

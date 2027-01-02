@@ -44,7 +44,7 @@ function beto_youtube_embed_url( string $url ) : string {
 }
 
 add_action( 'init', function () {
-	$blocks = [ 'hero', 'video-card', 'conscious-section', 'section-container', 'section-heading', 'audience-cards' ];
+	$blocks = [ 'hero', 'video-card', 'section-container', 'section-heading', 'audience-cards' ];
 
 	$button_file = get_theme_file_path( '/blocks/shared/button.js' );
 	wp_register_script(

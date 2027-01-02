@@ -15,9 +15,15 @@
 		margin-block: -6.25rem;
 	}
 
-	.editor-styles-wrapper .beto-video-card--overlap {
-		z-index: auto;
-		margin-block: 1.5rem;
+	/* Si no le sigue nada, no se monta sobre el pie de página. */
+	.beto-video-card--overlap:last-child {
+		margin-bottom: 0;
+	}
+
+	/* La sección siguiente reserva el espacio que ocupa la tarjeta. */
+	.beto-video-card--overlap + .beto-section-container {
+		--beto-section-top: 6.25rem;
+		padding-top: calc(var(--beto-section-pad-y) + var(--beto-section-top));
 	}
 
 	.beto-video-card__inner {
@@ -186,6 +192,14 @@
 			margin-block: -3rem;
 		}
 
+		.beto-video-card--overlap:last-child {
+			margin-bottom: 0;
+		}
+
+		.beto-video-card--overlap + .beto-section-container {
+			--beto-section-top: 3rem;
+		}
+
 		.beto-video-card__inner {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 1rem;
@@ -218,5 +232,16 @@
 		.beto-video-card__play-icon {
 			transition: none;
 		}
+	}
+}
+
+/* El editor repite la superposición; fuera de @layer para ganar a sus márgenes. */
+.editor-styles-wrapper .beto-video-card--overlap {
+	margin-block: -6.25rem;
+}
+
+@media (max-width: 760px) {
+	.editor-styles-wrapper .beto-video-card--overlap {
+		margin-block: -3rem;
 	}
 }

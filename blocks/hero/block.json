@@ -29,6 +29,14 @@
             "type": "string",
             "default": "#EF8E30"
         },
+        "waveId": {
+            "type": "number",
+            "default": 0
+        },
+        "waveUrl": {
+            "type": "string",
+            "default": ""
+        },
         "puppetId": {
             "type": "number",
             "default": 0

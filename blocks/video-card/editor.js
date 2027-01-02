@@ -138,11 +138,11 @@
 								'button',
 								{ className: 'beto-video-card__play', type: 'button', onClick: function ( event ) { event.preventDefault(); } },
 								attributes.imageUrl ? el( 'img', { className: 'beto-video-card__thumbnail', src: attributes.imageUrl, alt: attributes.imageAlt || '' } ) : el( 'span', { className: 'beto-video-card__thumbnail-placeholder' }, __( 'Sin miniatura', 'travesuras-de-beto' ) ),
-								el(
+								attributes.videoUrl ? el(
 									'span',
 									{ className: 'beto-video-card__play-icon', 'aria-hidden': true },
 									el( 'svg', { viewBox: '0 0 28 20', focusable: false }, el( 'path', { d: 'M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9ZM11.2 14.3V5.7l7.3 4.3-7.3 4.3Z', fill: 'currentColor' } ) )
-								)
+								) : null
 							) : el( 'div', { className: 'beto-video-card__thumbnail-placeholder' }, __( 'Selecciona la miniatura del video', 'travesuras-de-beto' ) )
 						)
 					)

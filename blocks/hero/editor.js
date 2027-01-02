@@ -29,13 +29,15 @@
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
-			var blockProps = wp.blockEditor.useBlockProps( {
+			// El contenedor del editor envuelve el hero y su onda, igual que las dos piezas de render.php.
+			var blockProps = wp.blockEditor.useBlockProps();
+			var heroProps = {
 				className: 'beto-hero beto-hero--editor',
 				style: {
 					'--beto-hero-button-color': attributes.buttonColor || '#EF8E30',
 					'--beto-hero-button-text': buttonTextColor( attributes.buttonColor || '#EF8E30' ),
 				},
-			} );
+			};
 			var cloudNames = [
 				'cloud-one.svg',
 				'cloud-two.svg',
@@ -97,6 +99,22 @@
 					),
 					el(
 						PanelBody,
+						{ title: __( 'Onda inferior', 'travesuras-de-beto' ), initialOpen: false },
+						el( 'p', { className: 'components-base-control__help' }, __( 'Sube la onda con el color de la sección siguiente y el resto transparente, a 1728 × 153 px.', 'travesuras-de-beto' ) ),
+						el( MediaUploadCheck, null,
+							el( MediaUpload, {
+								allowedTypes: [ 'image' ],
+								value: attributes.waveId,
+								onSelect: function ( media ) { setAttributes( { waveId: media.id, waveUrl: media.url } ); },
+								render: function ( mediaUpload ) {
+									return el( Button, { variant: 'secondary', onClick: mediaUpload.open }, attributes.waveId ? __( 'Cambiar onda', 'travesuras-de-beto' ) : __( 'Subir onda', 'travesuras-de-beto' ) );
+								},
+							} )
+						),
+						attributes.waveId ? el( Button, { variant: 'link', isDestructive: true, onClick: function () { setAttributes( { waveId: 0, waveUrl: '' } ); } }, __( 'Usar la onda original', 'travesuras-de-beto' ) ) : null
+					),
+					el(
+						PanelBody,
 						{ title: __( 'Botón de WhatsApp', 'travesuras-de-beto' ), initialOpen: false },
 						el( TextControl, {
 							label: __( 'Texto del botón', 'travesuras-de-beto' ),
@@ -125,8 +143,11 @@
 					)
 				),
 				el(
-					'section',
+					'div',
 					blockProps,
+				el(
+					'section',
+					heroProps,
 					el( 'span', { className: 'beto-hero__sun', 'aria-hidden': true } ),
 					el(
 						'div',
@@ -178,6 +199,10 @@
 							attributes.puppetUrl ? el( 'img', { className: 'beto-hero__puppet', src: attributes.puppetUrl, alt: attributes.puppetAlt || 'Beto' } ) : el( 'div', { className: 'beto-hero__image-placeholder' }, __( 'Selecciona aquí la imagen de Beto', 'travesuras-de-beto' ) )
 						)
 					)
+				),
+				el( 'div', { className: 'beto-hero__divider', 'aria-hidden': true },
+					el( 'img', { src: attributes.waveUrl || window.BetoHeroBlock.cloudBase + 'light-sky.svg', alt: '', width: 1728, height: 153 } )
+				)
 				)
 			);
 		},

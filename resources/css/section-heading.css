@@ -6,6 +6,22 @@
 		text-align: center;
 	}
 
+	.beto-section-heading--left {
+		width: 100%;
+		margin-inline: 0;
+		text-align: left;
+	}
+
+	.beto-section-heading--left .beto-section-heading__inner-content ul,
+	.beto-section-heading--left .beto-section-heading__inner-content ol {
+		margin-left: 0;
+	}
+
+	/* En una columna no hace falta separar el encabezado de lo que sigue. */
+	.wp-block-column > .beto-section-heading {
+		margin-bottom: 0;
+	}
+
 	.beto-section-heading__title {
 		margin: 0 0 1.5rem;
 		font-size: clamp(2.5rem, 4vw, 4.25rem);
