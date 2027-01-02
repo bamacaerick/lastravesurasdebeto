@@ -2,12 +2,14 @@
 @layer components {
 	.beto-hero {
 		position: relative;
+		/* Por encima del fondo que la sección siguiente extiende hacia arriba. */
+		z-index: 1;
 		isolation: isolate;
 		display: flex;
 		min-height: clamp(620px, calc(100svh - 220px), 760px);
 		align-items: center;
 		overflow: hidden;
-		padding: clamp(16rem, 20vw, 19rem) 1.5rem 4rem;
+		padding: clamp(16rem, 20vw, 19rem) 1.5rem 8rem;
 		background-color: var(--beto-hero-sky);
 		color: var(--beto-hero-text);
 	}
@@ -15,7 +17,8 @@
 	.beto-hero__divider {
 		position: relative;
 		width: 100%;
-		margin-bottom: -8.8542vw;
+		/* La onda (1728 x 153) se dibuja sobre el borde del hero y no ocupa alto. */
+		margin-top: -8.8542vw;
 		pointer-events: none;
 		line-height: 0;
 		z-index: 9;
@@ -25,6 +28,17 @@
 		display: block;
 		width: 100%;
 		height: auto;
+	}
+
+	.beto-hero__sky {
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		left: 0;
+		width: 100%;
+		max-width: none;
+		height: auto;
+		pointer-events: none;
 	}
 
 	.beto-hero__sun {
@@ -238,7 +252,7 @@
 		.beto-hero {
 			min-height: 0;
 			/* Deja libre el alto del logo, que flota sobre el hero. */
-			padding: 14rem 1.25rem 3rem;
+			padding: 14rem 1.25rem 4rem;
 		}
 
 		.beto-hero__sun {

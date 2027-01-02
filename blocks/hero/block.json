@@ -29,6 +29,14 @@
             "type": "string",
             "default": "#EF8E30"
         },
+        "topWaveId": {
+            "type": "number",
+            "default": 0
+        },
+        "topWaveUrl": {
+            "type": "string",
+            "default": ""
+        },
         "waveId": {
             "type": "number",
             "default": 0

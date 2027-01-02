@@ -20,10 +20,13 @@
 		margin-bottom: 0;
 	}
 
-	/* La sección siguiente reserva el espacio que ocupa la tarjeta. */
+	/*
+	 * El fondo de la sección siguiente sube por detrás de la tarjeta hasta el hero, sea cual
+	 * sea el alto de la tarjeta. El relleno compensa, así el contenido no se mueve.
+	 */
 	.beto-video-card--overlap + .beto-section-container {
-		--beto-section-top: 6.25rem;
-		padding-top: calc(var(--beto-section-pad-y) + var(--beto-section-top));
+		margin-top: -40rem;
+		padding-top: calc(40rem + var(--beto-section-pad-y));
 	}
 
 	.beto-video-card__inner {
@@ -196,10 +199,6 @@
 			margin-bottom: 0;
 		}
 
-		.beto-video-card--overlap + .beto-section-container {
-			--beto-section-top: 3rem;
-		}
-
 		.beto-video-card__inner {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 1rem;
@@ -238,6 +237,10 @@
 /* El editor repite la superposición; fuera de @layer para ganar a sus márgenes. */
 .editor-styles-wrapper .beto-video-card--overlap {
 	margin-block: -6.25rem;
+}
+
+.editor-styles-wrapper .is-root-container > .wp-block.beto-video-card--overlap + .wp-block.beto-section-container[data-type] {
+	margin-top: -40rem;
 }
 
 @media (max-width: 760px) {
