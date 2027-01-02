@@ -2,18 +2,17 @@
 @layer components {
 	.beto-audience-cards__grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		align-items: stretch;
-		gap: clamp(1rem, 2vw, 1.75rem);
+		gap: 1rem;
 	}
 
 	.beto-audience-cards__card {
 		display: flex;
 		min-width: 0;
-		min-height: 22rem;
 		flex-direction: column;
 		align-items: center;
-		padding: clamp(1.25rem, 2vw, 2rem);
+		padding: 1.5rem;
 		border-radius: 1.75rem;
 		background-color: var(--beto-audience-card-bg, #9ddee5);
 		color: #13454d;
@@ -68,23 +67,22 @@
 		text-decoration: none;
 	}
 
-	.beto-audience-cards__button svg,
-	.beto-audience-cards__button img,
-	.beto-audience-cards__button > span[aria-hidden] {
+	.beto-audience-cards__button .beto-button-icon {
 		width: 1.25rem;
 		height: 1.25rem;
 		flex: 0 0 auto;
+		object-fit: contain;
 	}
 
-	@media (max-width: 760px) {
+	@media (min-width: 768px) {
 		.beto-audience-cards__grid {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 1rem;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: clamp(1rem, 2vw, 1.75rem);
 		}
 
 		.beto-audience-cards__card {
-			min-height: 0;
-			padding: 1.5rem;
+			min-height: 22rem;
+			padding: clamp(1.25rem, 2vw, 2rem);
 		}
 	}
 }

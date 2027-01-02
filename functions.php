@@ -12,6 +12,7 @@ use TailPress\Framework\Assets\ViteCompiler;
 
 require_once get_template_directory() . '/vendor/autoload.php';
 require_once get_template_directory() . '/inc/svg-uploads.php';
+require_once get_template_directory() . '/inc/buttons.php';
 require_once get_template_directory() . '/inc/blocks.php';
 require_once get_template_directory() . '/inc/customizer.php';
 

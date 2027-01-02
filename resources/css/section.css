@@ -1,9 +1,11 @@
 /* Contenedor de sección. */
 @layer components {
 	.beto-section-container {
+		--beto-section-pad-x: 1rem;
+		--beto-section-pad-y: 3.5rem;
 		position: relative;
 		isolation: isolate;
-		padding: clamp(3.5rem, 6vw, 6rem) 1.5rem;
+		padding: var(--beto-section-pad-y) var(--beto-section-pad-x);
 		overflow: hidden;
 		background-color: var(--beto-section-bg, #fffeec);
 	}
@@ -13,7 +15,7 @@
 		pointer-events: none;
 		background-position: 50%;
 		background-repeat: no-repeat;
-		background-size: 100% 100%;
+		background-size: cover;
 		position: absolute;
 		top: 0;
 		right: 0;
@@ -28,9 +30,27 @@
 		margin-inline: auto;
 	}
 
-	@media (max-width: 760px) {
+	.beto-section-container__background--repeat {
+		background-position: 0 0;
+		background-repeat: repeat;
+	}
+
+	/* La forma va pegada al borde inferior y a todo el ancho, sin tapar el contenido. */
+	.beto-section-container__separator {
+		position: relative;
+		z-index: 1;
+		display: block;
+		width: calc(100% + 2 * var(--beto-section-pad-x));
+		max-width: none;
+		height: auto;
+		margin: var(--beto-section-pad-y) calc(-1 * var(--beto-section-pad-x)) calc(-1 * var(--beto-section-pad-y));
+		pointer-events: none;
+	}
+
+	@media (min-width: 768px) {
 		.beto-section-container {
-			padding: 3.5rem 1rem;
+			--beto-section-pad-x: 1.5rem;
+			--beto-section-pad-y: clamp(3.5rem, 6vw, 6rem);
 		}
 	}
 }

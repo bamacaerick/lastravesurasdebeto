@@ -46,14 +46,28 @@ function beto_youtube_embed_url( string $url ) : string {
 add_action( 'init', function () {
 	$blocks = [ 'hero', 'video-card', 'conscious-section', 'section-container', 'section-heading', 'audience-cards' ];
 
+	$button_file = get_theme_file_path( '/blocks/shared/button.js' );
+	wp_register_script(
+		'travesuras-de-beto-button',
+		get_theme_file_uri( '/blocks/shared/button.js' ),
+		[ 'wp-element', 'wp-components', 'wp-i18n' ],
+		file_exists( $button_file ) ? (string) filemtime( $button_file ) : null,
+		true
+	);
+
 	foreach ( $blocks as $slug ) {
 		$editor_file = get_theme_file_path( '/blocks/' . $slug . '/editor.js' );
 		$editor_handle = 'travesuras-de-beto-' . $slug . '-editor';
 
+		$dependencies = [ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ];
+		if ( in_array( $slug, [ 'section-heading', 'audience-cards' ], true ) ) {
+			$dependencies[] = 'travesuras-de-beto-button';
+		}
+
 		wp_register_script(
 			$editor_handle,
 			get_theme_file_uri( '/blocks/' . $slug . '/editor.js' ),
-			[ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ],
+			$dependencies,
 			file_exists( $editor_file ) ? (string) filemtime( $editor_file ) : null,
 			true
 		);

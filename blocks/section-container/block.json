@@ -24,6 +24,23 @@
         "backgroundImageOpacity": {
             "type": "number",
             "default": 20
+        },
+        "backgroundMode": {
+            "type": "string",
+            "enum": ["cover", "repeat"],
+            "default": "cover"
+        },
+        "patternSize": {
+            "type": "number",
+            "default": 240
+        },
+        "separatorId": {
+            "type": "number",
+            "default": 0
+        },
+        "separatorUrl": {
+            "type": "string",
+            "default": ""
         }
     },
     "supports": {
