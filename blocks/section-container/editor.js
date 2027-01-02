@@ -30,7 +30,7 @@
 				'travesuras-de-beto/section-heading',
 				'travesuras-de-beto/audience-cards',
 				'travesuras-de-beto/video-card',
-				'travesuras-de-beto/conscious-section',
+				'core/columns',
 				'core/heading',
 				'core/paragraph',
 				'core/image',

@@ -14,6 +14,6 @@
 	max-width: none;
 }
 
-.editor-styles-wrapper .is-root-container > .wp-block[data-type^="travesuras-de-beto/"]:not(.beto-video-card--overlap):not(.beto-video-card--overlap + .beto-conscious-section) {
+.editor-styles-wrapper .is-root-container > .wp-block[data-type^="travesuras-de-beto/"]:not(.beto-video-card--overlap) {
 	margin-block: 0;
 }

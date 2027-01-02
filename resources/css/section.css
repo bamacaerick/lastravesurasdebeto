@@ -47,6 +47,23 @@
 		pointer-events: none;
 	}
 
+	.beto-section-container__inner .wp-block-column img {
+		display: block;
+		margin-inline: auto;
+	}
+
+	/* 782px es el punto en el que WordPress pone las columnas lado a lado. */
+	@media (min-width: 782px) {
+		.beto-section-container__inner .wp-block-columns {
+			gap: clamp(2rem, 4vw, 4rem);
+		}
+
+		/* Una columna alineada abajo, al final de la sección, llega hasta el borde o el separador. */
+		.beto-section-container__inner > .wp-block-columns:last-child > .wp-block-column.is-vertically-aligned-bottom {
+			margin-bottom: calc(-1 * var(--beto-section-pad-y));
+		}
+	}
+
 	@media (min-width: 768px) {
 		.beto-section-container {
 			--beto-section-pad-x: 1.5rem;

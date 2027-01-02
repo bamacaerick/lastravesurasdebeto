@@ -15,7 +15,7 @@
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
-			var blockProps = wp.blockEditor.useBlockProps( { className: 'beto-section-heading' } );
+			var blockProps = wp.blockEditor.useBlockProps( { className: 'beto-section-heading' + ( attributes.textAlign === 'left' ? ' beto-section-heading--left' : '' ) } );
 			var childBlocks = [ 'core/paragraph', 'core/list', 'core/heading' ];
 			var colors = useSettings( 'color.palette' )[ 0 ];
 			var buttonKeys = { text: 'buttonText', url: 'buttonUrl', icon: 'buttonIcon', iconId: 'buttonIconId', iconUrl: 'buttonIconUrl' };
@@ -33,7 +33,16 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Colores del encabezado', 'travesuras-de-beto' ), initialOpen: true },
+						{ title: __( 'Diseño del encabezado', 'travesuras-de-beto' ), initialOpen: true },
+						el( wp.components.SelectControl, {
+							label: __( 'Alineación del texto', 'travesuras-de-beto' ),
+							value: attributes.textAlign,
+							options: [
+								{ label: __( 'Centrado', 'travesuras-de-beto' ), value: 'center' },
+								{ label: __( 'A la izquierda (para columnas)', 'travesuras-de-beto' ), value: 'left' },
+							],
+							onChange: function ( value ) { setAttributes( { textAlign: value } ); },
+						} ),
 						el( 'p', { className: 'components-base-control__label' }, __( 'Color del título', 'travesuras-de-beto' ) ),
 						el( ColorPalette, {
 							value: attributes.titleColor,
