@@ -60,6 +60,24 @@
 
 	.beto-section-heading__inner-content li { padding-left: 0.2rem; }
 
+	.beto-section-heading__inner-content p + p {
+		margin-top: 1rem;
+	}
+
+	/* Las viñetas acompañan al texto, también cuando la lista va centrada. */
+	.beto-section-heading__inner-content ul {
+		list-style: disc inside;
+	}
+
+	.beto-section-heading__inner-content ol {
+		list-style: decimal inside;
+	}
+
+	.beto-section-heading:not(.beto-section-heading--left) .beto-section-heading__inner-content :is(ul, ol) {
+		padding-left: 0;
+		text-align: center;
+	}
+
 	.beto-section-heading__button {
 		display: inline-flex;
 		min-height: 3rem;

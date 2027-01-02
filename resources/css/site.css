@@ -130,6 +130,17 @@
 		background-size: cover;
 	}
 
+	/* El paisaje se ve completo, a todo el ancho y pegado abajo (1728 x 632). */
+	.site-footer--has-image {
+		min-height: max(18rem, 36.57vw);
+		background-color: #fffde6;
+		background-size: 100% auto;
+	}
+
+	.site-footer--has-image .site-footer__inner {
+		min-height: max(18rem, 36.57vw);
+	}
+
 	.site-footer__inner {
 		position: relative;
 		width: min(100% - 3rem, 80rem);
