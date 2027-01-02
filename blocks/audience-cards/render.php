@@ -23,13 +23,8 @@ $wrapper = get_block_wrapper_attributes( [ 'class' => 'beto-audience-cards' ] );
 			$items = isset( $card['items'] ) && is_string( $card['items'] ) ? preg_split( '/\r\n|\r|\n/', $card['items'] ) : [];
 			$button_text = isset( $card['buttonText'] ) && is_string( $card['buttonText'] ) ? $card['buttonText'] : '';
 			$button_url = isset( $card['buttonUrl'] ) && is_string( $card['buttonUrl'] ) ? $card['buttonUrl'] : '';
+			$button_icon = isset( $card['buttonIcon'] ) && is_string( $card['buttonIcon'] ) ? $card['buttonIcon'] : 'none';
 			$button_icon_id = isset( $card['buttonIconId'] ) ? absint( $card['buttonIconId'] ) : 0;
-			$button_icon_url = ( $button_icon_id && 'image/svg+xml' === get_post_mime_type( $button_icon_id ) ) ? wp_get_attachment_url( $button_icon_id ) : false;
-			$button_icon = isset( $card['buttonIcon'] ) && is_string( $card['buttonIcon'] ) ? $card['buttonIcon'] : '';
-			$button_icon = wp_kses( $button_icon, beto_allowed_svg_tags() );
-			if ( ! $button_icon_url && '' === trim( $button_icon ) ) {
-				$button_icon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-			}
 			$card_color = isset( $card['backgroundColor'] ) && is_string( $card['backgroundColor'] ) ? sanitize_hex_color( $card['backgroundColor'] ) : false;
 			$card_color = $card_color ?: '#9DDEE5';
 			?>
@@ -48,14 +43,15 @@ $wrapper = get_block_wrapper_attributes( [ 'class' => 'beto-audience-cards' ] );
 				<?php endif; ?>
 				<?php if ( '' !== trim( $button_text ) && '' !== trim( $button_url ) ) : ?>
 					<div class="beto-audience-cards__action">
-						<a class="beto-audience-cards__button" href="<?php echo esc_url( $button_url ); ?>">
-							<span><?php echo esc_html( $button_text ); ?></span>
-							<?php if ( $button_icon_url ) : ?>
-								<img src="<?php echo esc_url( $button_icon_url ); ?>" alt="" width="24" height="24" aria-hidden="true">
-							<?php else : ?>
-								<?php echo $button_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG filtered through an explicit wp_kses allowlist above. ?>
-							<?php endif; ?>
-						</a>
+						<?php
+						beto_button( [
+							'text'  => $button_text,
+							'url'   => $button_url,
+							'icon'  => $button_icon,
+							'icon_id' => $button_icon_id,
+							'class' => 'beto-audience-cards__button',
+						] );
+						?>
 					</div>
 				<?php endif; ?>
 			</article>

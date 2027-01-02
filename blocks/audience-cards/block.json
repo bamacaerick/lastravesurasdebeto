@@ -17,9 +17,7 @@
                     "items": "Amar a Dios.\nAmar y ayudar a los demás.\nAprender a obedecer.\nDecir la verdad.\nPedir perdón y perdonar.\nConfiar en Dios.\nSer agradecidos.\nCompartir.\nSer responsables.\nTener fe.",
                     "buttonText": "Conoce a Beto",
                     "buttonUrl": "",
-                    "buttonIcon": "",
-                    "buttonIconId": 0,
-                    "buttonIconUrl": "",
+                    "buttonIcon": "youtube",
                     "backgroundColor": "#9DDEE5"
                 },
                 {
@@ -27,9 +25,7 @@
                     "items": "Cristiano\nBíblico\nDivertido\nFamiliar\nApropiado para niños\nCon valores y enseñanzas",
                     "buttonText": "Más información",
                     "buttonUrl": "",
-                    "buttonIcon": "",
-                    "buttonIconId": 0,
-                    "buttonIconUrl": "",
+                    "buttonIcon": "whatsapp",
                     "backgroundColor": "#FFE900"
                 },
                 {
@@ -37,9 +33,7 @@
                     "items": "Podemos llevar las travesuras de Beto a Iglesias\nPresentaciones infantiles con títeres y enseñanzas bíblicas a Escuelas\nProgramas y actividades educativas utilizando títeres y personajes\nActividades ministeriales",
                     "buttonText": "Más información",
                     "buttonUrl": "",
-                    "buttonIcon": "",
-                    "buttonIconId": 0,
-                    "buttonIconUrl": "",
+                    "buttonIcon": "whatsapp",
                     "backgroundColor": "#F28E2B"
                 }
             ]

@@ -7,7 +7,8 @@
 	var InspectorControls = wp.blockEditor.InspectorControls;
 	var PanelBody = wp.components.PanelBody;
 	var ColorPalette = wp.components.ColorPalette;
-	var TextControl = wp.components.TextControl;
+	var useInnerBlocksProps = wp.blockEditor.useInnerBlocksProps;
+	var useSettings = wp.blockEditor.useSettings;
 	var __ = wp.i18n.__;
 
 	registerBlockType( 'travesuras-de-beto/section-heading', {
@@ -16,13 +17,13 @@
 			var setAttributes = props.setAttributes;
 			var blockProps = wp.blockEditor.useBlockProps( { className: 'beto-section-heading' } );
 			var childBlocks = [ 'core/paragraph', 'core/list', 'core/heading' ];
-			var colors = [
-				{ name: __( 'Verde azulado', 'travesuras-de-beto' ), color: '#13454D' },
-				{ name: __( 'Turquesa oscuro', 'travesuras-de-beto' ), color: '#1A626C' },
-				{ name: __( 'Naranja', 'travesuras-de-beto' ), color: '#EF8E30' },
-				{ name: __( 'Rojo Beto', 'travesuras-de-beto' ), color: '#B51610' },
-				{ name: __( 'Blanco', 'travesuras-de-beto' ), color: '#FFFFFF' },
-			];
+			var colors = useSettings( 'color.palette' )[ 0 ];
+			var buttonKeys = { text: 'buttonText', url: 'buttonUrl', icon: 'buttonIcon', iconId: 'buttonIconId', iconUrl: 'buttonIconUrl' };
+			var button = { text: attributes.buttonText, url: attributes.buttonUrl, icon: attributes.buttonIcon, iconId: attributes.buttonIconId, iconUrl: attributes.buttonIconUrl };
+			var innerBlocksProps = useInnerBlocksProps(
+				{ className: 'beto-section-heading__inner-content', style: { color: attributes.contentColor || '#13454D' } },
+				{ allowedBlocks: childBlocks, templateLock: false, renderAppender: InnerBlocks.ButtonBlockAppender }
+			);
 
 			return el(
 				Fragment,
@@ -53,18 +54,10 @@
 					el(
 						PanelBody,
 						{ title: __( 'Botón opcional', 'travesuras-de-beto' ), initialOpen: false },
-						el( TextControl, {
-							label: __( 'Texto del botón', 'travesuras-de-beto' ),
-							help: __( 'Déjalo vacío para ocultar el botón.', 'travesuras-de-beto' ),
-							value: attributes.buttonText,
-							onChange: function ( value ) { setAttributes( { buttonText: value } ); },
-						} ),
-						el( TextControl, {
-							label: __( 'Enlace del botón', 'travesuras-de-beto' ),
-							help: __( 'Sin enlace, este botón no se muestra en el sitio.', 'travesuras-de-beto' ),
-							type: 'url',
-							value: attributes.buttonUrl,
-							onChange: function ( value ) { setAttributes( { buttonUrl: value } ); },
+						window.betoButton.controls( button, function ( changes ) {
+							var values = {};
+							Object.keys( changes ).forEach( function ( key ) { values[ buttonKeys[ key ] ] = changes[ key ]; } );
+							setAttributes( values );
 						} ),
 						el( 'p', { className: 'components-base-control__label' }, __( 'Color del botón', 'travesuras-de-beto' ) ),
 						el( ColorPalette, {
@@ -97,26 +90,8 @@
 						placeholder: __( 'Escribe el texto de introducción…', 'travesuras-de-beto' ),
 						onChange: function ( value ) { setAttributes( { content: value } ); },
 					} ),
-					el(
-						'div',
-						{ className: 'beto-section-heading__inner-content' },
-						el( InnerBlocks, {
-							allowedBlocks: childBlocks,
-							templateLock: false,
-							renderAppender: InnerBlocks.ButtonBlockAppender,
-						} )
-					),
-					attributes.buttonText ? el(
-						attributes.buttonUrl ? 'a' : 'span',
-						{
-							className: 'beto-section-heading__button',
-							href: attributes.buttonUrl || undefined,
-							style: { '--beto-section-heading-button': attributes.buttonColor || '#1A626C' },
-							onClick: attributes.buttonUrl ? function ( event ) { event.preventDefault(); } : undefined,
-						},
-						attributes.buttonText
-					) : null,
-					attributes.buttonText && ! attributes.buttonUrl ? el( 'p', { className: 'beto-editor-hint' }, __( 'Sin enlace, este botón no se muestra en el sitio.', 'travesuras-de-beto' ) ) : null
+					el( 'div', innerBlocksProps ),
+					window.betoButton.preview( button, 'beto-section-heading__button', { '--beto-section-heading-button': attributes.buttonColor || '#1A626C' } )
 				)
 			);
 		},
