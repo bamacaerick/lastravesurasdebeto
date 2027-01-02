@@ -29,13 +29,15 @@
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
-			var blockProps = wp.blockEditor.useBlockProps( {
+			// El contenedor del editor envuelve el hero y su onda, igual que las dos piezas de render.php.
+			var blockProps = wp.blockEditor.useBlockProps();
+			var heroProps = {
 				className: 'beto-hero beto-hero--editor',
 				style: {
 					'--beto-hero-button-color': attributes.buttonColor || '#EF8E30',
 					'--beto-hero-button-text': buttonTextColor( attributes.buttonColor || '#EF8E30' ),
 				},
-			} );
+			};
 			var cloudNames = [
 				'cloud-one.svg',
 				'cloud-two.svg',
@@ -125,8 +127,11 @@
 					)
 				),
 				el(
-					'section',
+					'div',
 					blockProps,
+				el(
+					'section',
+					heroProps,
 					el( 'span', { className: 'beto-hero__sun', 'aria-hidden': true } ),
 					el(
 						'div',
@@ -178,6 +183,10 @@
 							attributes.puppetUrl ? el( 'img', { className: 'beto-hero__puppet', src: attributes.puppetUrl, alt: attributes.puppetAlt || 'Beto' } ) : el( 'div', { className: 'beto-hero__image-placeholder' }, __( 'Selecciona aquí la imagen de Beto', 'travesuras-de-beto' ) )
 						)
 					)
+				),
+				el( 'div', { className: 'beto-hero__divider', 'aria-hidden': true },
+					el( 'img', { src: window.BetoHeroBlock.cloudBase + 'light-sky.svg', alt: '', width: 1728, height: 153 } )
+				)
 				)
 			);
 		},

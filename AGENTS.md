@@ -24,7 +24,8 @@ Este repositorio contiene el tema de WordPress de **Las travesuras de Beto**. Es
 - El hero usa nubes animadas desde `resources/images/hero/`; respeta `prefers-reduced-motion` al añadir animaciones.
 - El bloque `video-card` abre el video de YouTube solo cuando la persona activa la miniatura.
 - Los bloques deben usar `wp.blockEditor.useBlockProps()` en su vista de edición para conservar selección y herramientas de Gutenberg.
-- El bloque `conscious-section` es la sección naranja con Beto y un botón que abre un modal de YouTube.
+- Las secciones con Beto y dos columnas se arman con `section-container`, columnas de WordPress y `section-heading`.
+- Los botones usan `inc/buttons.php` en el sitio y `blocks/shared/button.js` en el editor; mantén ambos iguales.
 - `section-container` acepta bloques internos, en particular `section-heading` y `audience-cards`, y puede llevar color o imagen de fondo.
 - No inventes decisiones visuales o de contenido; pregunta o presenta opciones cuando sean necesarias.
 
