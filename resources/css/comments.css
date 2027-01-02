@@ -1,0 +1,62 @@
+/* Comentarios. */
+@layer components {
+	.comment-reply-title {
+		margin-bottom: 0.5rem;
+		font-size: 1.5rem;
+		font-weight: 700;
+	}
+
+	.comment-form p {
+		margin: 0 0 1rem;
+	}
+
+	.comment-form label {
+		display: block;
+		margin-bottom: 0.25rem;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	.comment-form input:not([type="checkbox"]):not([type="submit"]),
+	.comment-form textarea {
+		width: 100%;
+		padding: 0.75rem 1rem;
+		border: 1px solid #13454d;
+		border-radius: 0.75rem;
+		background-color: #fff;
+		color: #13454d;
+		font-size: 0.875rem;
+	}
+
+	.comment-form-cookies-consent {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	.comment-form .comment-form-cookies-consent label {
+		margin: 0;
+		font-weight: 400;
+	}
+
+	.comment-form-cookies-consent input {
+		margin-top: 0.25rem;
+	}
+
+	.beto-comment-submit {
+		padding: 0.5rem 1.5rem;
+		border: 0;
+		border-radius: 999px;
+		background-color: #1a626c;
+		color: #fff;
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.comment-form input:focus-visible,
+	.comment-form textarea:focus-visible {
+		outline: 3px solid #13454d;
+		outline-offset: 2px;
+	}
+}

@@ -1,0 +1,36 @@
+/* Contenedor de sección. */
+@layer components {
+	.beto-section-container {
+		position: relative;
+		isolation: isolate;
+		padding: clamp(3.5rem, 6vw, 6rem) 1.5rem;
+		overflow: hidden;
+		background-color: var(--beto-section-bg, #fffeec);
+	}
+
+	.beto-section-container__background {
+		z-index: 0;
+		pointer-events: none;
+		background-position: 50%;
+		background-repeat: no-repeat;
+		background-size: 100% 100%;
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+	}
+
+	.beto-section-container__inner {
+		position: relative;
+		z-index: 1;
+		width: min(100%, 80rem);
+		margin-inline: auto;
+	}
+
+	@media (max-width: 760px) {
+		.beto-section-container {
+			padding: 3.5rem 1rem;
+		}
+	}
+}

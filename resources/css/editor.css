@@ -1,0 +1,19 @@
+/* Solo para el editor de bloques. */
+@layer components {
+	.beto-editor-hint {
+		margin: 0.5rem 0 0;
+		color: #12444c;
+		font-size: 0.8125rem;
+		font-style: italic;
+	}
+}
+
+/* Fuera de @layer para ganar a los estilos propios del editor de WordPress. */
+/* En el sitio los bloques ocupan todo el ancho; el editor los limitaba a 48rem. */
+.editor-styles-wrapper .is-root-container > .wp-block[data-type^="travesuras-de-beto/"] {
+	max-width: none;
+}
+
+.editor-styles-wrapper .is-root-container > .wp-block[data-type^="travesuras-de-beto/"]:not(.beto-video-card--overlap):not(.beto-video-card--overlap + .beto-conscious-section) {
+	margin-block: 0;
+}
