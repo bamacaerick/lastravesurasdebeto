@@ -49,6 +49,28 @@
 				'cloud-eight.svg',
 			];
 
+			function wavePicker( idKey, urlKey, addLabel, changeLabel ) {
+				function update( id, url ) {
+					var values = {};
+					values[ idKey ] = id;
+					values[ urlKey ] = url;
+					setAttributes( values );
+				}
+				return el( 'div', { className: 'components-base-control' },
+					el( MediaUploadCheck, null,
+						el( MediaUpload, {
+							allowedTypes: [ 'image' ],
+							value: attributes[ idKey ],
+							onSelect: function ( media ) { update( media.id, media.url ); },
+							render: function ( mediaUpload ) {
+								return el( Button, { variant: 'secondary', onClick: mediaUpload.open }, attributes[ idKey ] ? changeLabel : addLabel );
+							},
+						} )
+					),
+					attributes[ idKey ] ? el( Button, { variant: 'link', isDestructive: true, onClick: function () { update( 0, '' ); } }, __( 'Usar la original', 'travesuras-de-beto' ) ) : null
+				);
+			}
+
 			return el(
 				Fragment,
 				null,
@@ -99,19 +121,10 @@
 					),
 					el(
 						PanelBody,
-						{ title: __( 'Onda inferior', 'travesuras-de-beto' ), initialOpen: false },
-						el( 'p', { className: 'components-base-control__help' }, __( 'Sube la onda con el color de la sección siguiente y el resto transparente, a 1728 × 153 px.', 'travesuras-de-beto' ) ),
-						el( MediaUploadCheck, null,
-							el( MediaUpload, {
-								allowedTypes: [ 'image' ],
-								value: attributes.waveId,
-								onSelect: function ( media ) { setAttributes( { waveId: media.id, waveUrl: media.url } ); },
-								render: function ( mediaUpload ) {
-									return el( Button, { variant: 'secondary', onClick: mediaUpload.open }, attributes.waveId ? __( 'Cambiar onda', 'travesuras-de-beto' ) : __( 'Subir onda', 'travesuras-de-beto' ) );
-								},
-							} )
-						),
-						attributes.waveId ? el( Button, { variant: 'link', isDestructive: true, onClick: function () { setAttributes( { waveId: 0, waveUrl: '' } ); } }, __( 'Usar la onda original', 'travesuras-de-beto' ) ) : null
+						{ title: __( 'Ondas del cielo y del borde', 'travesuras-de-beto' ), initialOpen: false },
+						el( 'p', { className: 'components-base-control__help' }, __( 'Banda del cielo: forma clara pegada arriba. Onda inferior: color de la sección siguiente abajo y transparente arriba.', 'travesuras-de-beto' ) ),
+						wavePicker( 'topWaveId', 'topWaveUrl', __( 'Subir banda del cielo', 'travesuras-de-beto' ), __( 'Cambiar banda del cielo', 'travesuras-de-beto' ) ),
+						wavePicker( 'waveId', 'waveUrl', __( 'Subir onda inferior', 'travesuras-de-beto' ), __( 'Cambiar onda inferior', 'travesuras-de-beto' ) )
 					),
 					el(
 						PanelBody,
@@ -148,6 +161,7 @@
 				el(
 					'section',
 					heroProps,
+					el( 'img', { className: 'beto-hero__sky', src: attributes.topWaveUrl || window.BetoHeroBlock.cloudBase + 'hero-top-wave.svg', alt: '', 'aria-hidden': true } ),
 					el( 'span', { className: 'beto-hero__sun', 'aria-hidden': true } ),
 					el(
 						'div',
@@ -201,7 +215,7 @@
 					)
 				),
 				el( 'div', { className: 'beto-hero__divider', 'aria-hidden': true },
-					el( 'img', { src: attributes.waveUrl || window.BetoHeroBlock.cloudBase + 'light-sky.svg', alt: '', width: 1728, height: 153 } )
+					el( 'img', { src: attributes.waveUrl || window.BetoHeroBlock.cloudBase + 'hero-bottom-wave.svg', alt: '', width: 1728, height: 153 } )
 				)
 				)
 			);
